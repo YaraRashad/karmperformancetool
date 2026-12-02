@@ -4,7 +4,6 @@ import {
   feedbackUrl,
   karmWebsiteUrl,
   langKey,
-  licenseUrl,
   logos,
   microsoftFormUrl,
   siteUrl,
@@ -626,14 +625,7 @@ export default function App() {
             <p className="max-w-md text-sm text-gray-600">{copy.footerNote}</p>
           </div>
           <div className="flex flex-col gap-2 border-t border-gray-100 pt-5 text-sm text-gray-600 md:flex-row md:flex-wrap md:items-center md:gap-x-5">
-            <p>© 2026 {copy.copyrightName}</p>
-            <p>
-              {copy.licenseLead}{" "}
-              <a className="font-semibold text-karm-charcoal underline" href={licenseUrl} target="_blank" rel="noreferrer noopener">
-                CC BY-NC 4.0
-              </a>
-              . {copy.licenseNote}
-            </p>
+            <p>{copy.usageRights}</p>
             <p>
               {copy.updatedLabel} <time dateTime={updatedISO}>{copy.updated}</time>
             </p>

@@ -2,7 +2,6 @@ export const siteUrl = "https://yararashad.github.io/karmperformancetool/";
 export const feedbackUrl = "https://forms.cloud.microsoft/r/bkr8FtmFyi";
 export const microsoftFormUrl = "https://forms.cloud.microsoft/r/hD98dw9DaA";
 export const karmWebsiteUrl = "https://www.karmholding.com";
-export const licenseUrl = "https://creativecommons.org/licenses/by-nc/4.0/";
 export const storageKey = "karm-toolkit-impact";
 export const langKey = "karm-lang";
 export const updatedISO = "2026-12-02";
@@ -163,12 +162,10 @@ export const content = {
     karmWebsite: "Visit Karm",
     accessNote:
       "You will be asked to complete a short Microsoft Form. Karm uses the responses to understand reach and improve this CSR resource.",
-    licenseLead: "Licensed under",
-    licenseNote: "Attribution to Karm.",
+    usageRights: "© 2026 Karm. Free to use and adapt for non-commercial purposes, with credit to Karm.",
     updatedLabel: "Updated",
     updated: "2 December 2026",
     feedbackLink: "Feedback",
-    copyrightName: "Karm",
     privacyLabel: "Privacy",
     privacyTitle: "Privacy notice – Karm Performance Management Toolkit",
     privacyParagraphs: [
@@ -281,12 +278,10 @@ export const content = {
     karmWebsite: "زيارة كَرْم",
     accessNote:
       "سيُطلب منك إكمال نموذج مايكروسوفت قصير. تستخدم كَرْم الردود لفهم مدى الوصول وتحسين هذا المورد المجتمعي.",
-    licenseLead: "مرخّص بموجب",
-    licenseNote: "مع نسب العمل إلى كَرْم.",
+    usageRights: "© 2026 كرم. يُسمح باستخدامه وتعديله لأغراض غير تجارية، مع ذكر كرم كمصدر.",
     updatedLabel: "آخر تحديث",
     updated: "2 ديسمبر 2026",
     feedbackLink: "شاركنا رأيك",
-    copyrightName: "كَرْم",
     privacyLabel: "الخصوصية",
     privacyTitle: "إشعار الخصوصية – مجموعة أدوات إدارة الأداء من كَرْم",
     privacyParagraphs: [
