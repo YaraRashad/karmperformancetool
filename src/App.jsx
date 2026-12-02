@@ -24,7 +24,6 @@ const badgeClass = {
 const dotClass = ["bg-karm-red", "bg-karm-green", "bg-karm-blue", "bg-karm-orange"];
 const aboutBadgeClass = ["bg-karm-red-ink", "bg-karm-blue-ink", "bg-karm-green-ink"];
 const largeStepClass = ["text-karm-red", "text-karm-green-strong", "text-karm-blue-strong"];
-const videoTagClass = ["bg-red-50 text-karm-red-ink", "bg-lime-50 text-karm-green-ink"];
 
 function resolveLanguage() {
   const params = new URLSearchParams(window.location.search);
@@ -540,37 +539,28 @@ export default function App() {
             <p className={`text-sm font-black ${sectionLabelClass} text-karm-blue-ink`}>{copy.trainingLabel}</p>
             <h2 className="mt-4 text-4xl font-black tracking-normal text-karm-charcoal">{copy.trainingTitle}</h2>
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {videos.map((video, index) => (
+          <div className="max-w-4xl overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+            <div className="video-ratio bg-karm-charcoal">
+              <iframe
+                src={videos[language].embedUrl}
+                title={videos[language].title}
+                loading="lazy"
+                allowFullScreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+            <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+              <h3 className="text-xl font-black text-karm-charcoal">{videos[language].title}</h3>
               <a
-                key={video.id}
-                href={video.url}
+                href={videos[language].watchUrl}
                 target="_blank"
-                rel="noreferrer noopener"
-                className="group block overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                rel="noopener noreferrer"
+                className="rounded-full border border-karm-blue-ink px-5 py-3 text-center text-sm font-bold text-karm-blue-ink transition hover:bg-karm-blue-ink hover:text-white"
               >
-                <div className="video-ratio relative flex items-center justify-center overflow-hidden bg-karm-charcoal">
-                  <img
-                    src={publicAsset(video.thumbnail)}
-                    alt={isArabic ? video.altAr : video.alt}
-                    width={video.width}
-                    height={video.height}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-karm-charcoal/10"></div>
-                  <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-lg ring-4 ring-white/40 transition group-hover:scale-105">
-                    <span className="play-glyph" aria-hidden="true"></span>
-                  </span>
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className={`rounded-full px-3 py-1 text-xs font-black ${videoTagClass[index]}`}>{isArabic ? video.tagAr : video.tag}</span>
-                    <span className="text-sm font-semibold text-gray-600">{isArabic ? video.lengthAr : video.length}</span>
-                  </div>
-                  <h3 className="mt-5 text-xl font-black text-karm-charcoal">{isArabic ? video.titleAr : video.title}</h3>
-                </div>
+                {copy.watchOnYouTube}
               </a>
-            ))}
+            </div>
           </div>
         </section>
 
