@@ -7,10 +7,20 @@ export const storageKey = "karm-toolkit-impact";
 export const langKey = "karm-lang";
 export const updatedISO = "2026-12-02";
 
-const englishTrainingVideoUrl =
-  "https://karmsolaregypt-my.sharepoint.com/:v:/g/personal/yara_rashad_karmsolar_com/IQCZz9lGPB_iQYZPLky10wK_AesrR2q45PSnIk1SptQG05E?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=rRikQ5";
-const arabicTrainingVideoUrl =
-  "https://karmsolaregypt-my.sharepoint.com/:v:/g/personal/yara_rashad_karmsolar_com/IQB-xVzeV3bzTLY1XQACZdv0AWDeYkwgN0SmEmMElt_OCvE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=CGGEzM";
+export const videos = {
+  en: {
+    id: "walkthrough-en",
+    title: "Performance Management Toolkit Walkthrough",
+    embedUrl: "https://www.youtube-nocookie.com/embed/PK_YFAzx4AQ",
+    watchUrl: "https://youtu.be/PK_YFAzx4AQ",
+  },
+  ar: {
+    id: "walkthrough-ar",
+    title: "شرح مجموعة أدوات إدارة الأداء بالعربية",
+    embedUrl: "https://www.youtube-nocookie.com/embed/ib9F9d4VMow",
+    watchUrl: "https://youtu.be/ib9F9d4VMow",
+  },
+};
 
 export const templates = [
   {
@@ -38,39 +48,6 @@ export const templates = [
     fileUrlAr: "assets/downloads/performance-management-manual-ar.pdf",
     downloadName: "Performance Management Manual.pdf",
     downloadNameAr: "دليل نظام إدارة الأداء.pdf",
-  },
-];
-
-export const videos = [
-  {
-    id: "walkthrough-en",
-    title: "Performance Management Toolkit Walkthrough",
-    titleAr: "شرح مجموعة أدوات إدارة الأداء بالإنجليزية",
-    length: "English video",
-    lengthAr: "فيديو بالإنجليزية",
-    tag: "Watch now",
-    tagAr: "شاهد الآن",
-    url: englishTrainingVideoUrl,
-    thumbnail: "assets/training/english/opening-karm-toolkit.png",
-    alt: "Title slide of the English Karm Performance Management Toolkit walkthrough",
-    altAr: "الشريحة الافتتاحية لشرح مجموعة أدوات إدارة الأداء من كَرْم بالإنجليزية",
-    width: 1920,
-    height: 1080,
-  },
-  {
-    id: "walkthrough-ar",
-    title: "Arabic Performance Management Toolkit Walkthrough",
-    titleAr: "شرح مجموعة أدوات إدارة الأداء بالعربية",
-    length: "Arabic video",
-    lengthAr: "فيديو بالعربية",
-    tag: "Watch now",
-    tagAr: "شاهد الآن",
-    url: arabicTrainingVideoUrl,
-    thumbnail: "assets/training/arabic/opening-karm-toolkit.png",
-    alt: "Title slide of the Arabic Karm Performance Management Toolkit walkthrough",
-    altAr: "الشريحة الافتتاحية لشرح مجموعة أدوات إدارة الأداء من كَرْم بالعربية",
-    width: 1280,
-    height: 720,
   },
 ];
 
@@ -165,6 +142,7 @@ export const content = {
     shareLinkedIn: "Share on LinkedIn",
     copyLink: "Copy link",
     copied: "Link copied.",
+    watchOnYouTube: "Watch on YouTube",
     trainingLabel: "Training Videos",
     trainingTitle: "Short English and Arabic walkthroughs for managers and HR teams.",
     pageTitle: "Karm Performance Management Toolkit",
@@ -174,7 +152,7 @@ export const content = {
       ["Is the toolkit free?", "Yes. The manual and templates are shared as part of Karm's CSR commitment and are free to use."],
       ["Why is there a form before download?", "The short Microsoft Form helps Karm track reach, understand who is benefiting, and improve future CSR resources."],
       ["Can we adapt the templates?", "Yes. Organizations can adapt the materials to match their structure, roles, and performance cycle."],
-      ["Where can I watch the training?", "The training section includes an English walkthrough and an Arabic walkthrough. Both videos are hosted on Karm's SharePoint."],
+      ["Where can I watch the training?", "This page plays the English walkthrough. Switch the page to Arabic to watch the Arabic walkthrough. You can also open the video on YouTube."],
     ],
     footerText: "Performance Management Toolkit",
     footerNote: "Designed as a CSR resource for accessible people management practices.",
@@ -282,6 +260,7 @@ export const content = {
     shareLinkedIn: "مشاركة على LinkedIn",
     copyLink: "نسخ الرابط",
     copied: "تم نسخ الرابط.",
+    watchOnYouTube: "شاهد على يوتيوب",
     trainingLabel: "فيديوهات التدريب",
     trainingTitle: "شروحات قصيرة بالإنجليزية والعربية للمديرين وفرق الموارد البشرية.",
     pageTitle: "مجموعة أدوات إدارة الأداء من كَرْم",
@@ -291,7 +270,7 @@ export const content = {
       ["هل مجموعة الأدوات مجانية؟", "نعم. الدليل والنماذج متاحة مجاناً ضمن التزام كَرْم بالمسؤولية المجتمعية."],
       ["لماذا يوجد نموذج قبل التحميل؟", "يساعدنا نموذج مايكروسوفت القصير على قياس الوصول وفهم الجهات المستفيدة وتحسين الموارد القادمة."],
       ["هل يمكن تعديل النماذج؟", "نعم. يمكن للمؤسسات تعديل المواد بما يتناسب مع هيكلها وأدوارها ودورة إدارة الأداء لديها."],
-      ["أين يمكن مشاهدة التدريب؟", "يتضمن قسم التدريب فيديو شرح بالإنجليزية وفيديو شرح بالعربية، وكلاهما مستضاف على شيربوينت الخاص بكَرْم."],
+      ["أين يمكن مشاهدة التدريب؟", "تعرض هذه الصفحة فيديو الشرح بالعربية. بدّل الصفحة إلى الإنجليزية لمشاهدة الشرح بالإنجليزية. ويمكنك أيضاً فتح الفيديو على يوتيوب."],
     ],
     footerText: "مجموعة أدوات إدارة الأداء",
     footerNote: "مصممة كمورد مجتمعي يسهّل الوصول إلى ممارسات إدارة الأفراد.",

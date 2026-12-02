@@ -8,7 +8,7 @@ Live site: https://yararashad.github.io/karmperformancetool/
 
 - About, pillars, initiative, audience, and how-it-works sections
 - Toolkit downloads (Excel template and PDF manual, English and Arabic files)
-- English and Arabic training videos hosted on Karm's SharePoint
+- English and Arabic training videos on YouTube, one embedded player for the language being viewed
 - Feedback and FAQ
 - Privacy notice: https://yararashad.github.io/karmperformancetool/privacy/ (Arabic: `?lang=ar`)
 - Anchors: `#top` `#about` `#pillars` `#initiative` `#templates` `#training` `#feedback` `#faq`
