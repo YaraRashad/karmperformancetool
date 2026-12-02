@@ -13,7 +13,7 @@ Live site: https://yararashad.github.io/karmperformancetool/
 - Privacy notice: https://yararashad.github.io/karmperformancetool/privacy/ (Arabic: `?lang=ar`)
 - Anchors: `#top` `#about` `#pillars` `#initiative` `#templates` `#training` `#feedback` `#faq`
 
-The materials are free for non-commercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), with attribution to Karm. See `LICENSE`.
+The materials are free to use and adapt for non-commercial purposes, with credit to Karm.
 
 ## Download access (honor system)
 
