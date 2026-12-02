@@ -51,12 +51,16 @@ function applyLanguage(language) {
   else url.searchParams.delete("lang");
   window.history.replaceState(null, "", url);
 
+  const onPrivacy = /\/privacy(?:\/|\/index\.html)?$/.test(window.location.pathname);
+  const pageUrl = onPrivacy ? `${siteUrl}privacy/` : siteUrl;
+  const share = language === "ar" ? `${pageUrl}?lang=ar` : pageUrl;
+
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-  document.title = content[language].pageTitle;
+  const title = onPrivacy ? content[language].privacyTitle : content[language].pageTitle;
+  document.title = title;
 
   const canonical = document.querySelector('link[rel="canonical"]');
-  const share = language === "ar" ? `${siteUrl}?lang=ar` : siteUrl;
   if (canonical) canonical.setAttribute("href", share);
 
   const ogUrl = document.querySelector('meta[property="og:url"]');
@@ -64,9 +68,9 @@ function applyLanguage(language) {
   const ogLocale = document.querySelector('meta[property="og:locale"]');
   if (ogLocale) ogLocale.setAttribute("content", language === "ar" ? "ar_EG" : "en_US");
   const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.setAttribute("content", content[language].pageTitle);
+  if (ogTitle) ogTitle.setAttribute("content", title);
   const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-  if (twitterTitle) twitterTitle.setAttribute("content", content[language].pageTitle);
+  if (twitterTitle) twitterTitle.setAttribute("content", title);
 
   const skip = document.getElementById("skip-link");
   if (skip) skip.textContent = language === "ar" ? "تخطي إلى المحتوى" : "Skip to content";
@@ -96,6 +100,18 @@ function localizeResource(resource, language) {
     fileUrl: language === "ar" && resource.fileUrlAr ? resource.fileUrlAr : resource.fileUrl,
     downloadName: language === "ar" && resource.downloadNameAr ? resource.downloadNameAr : resource.downloadName,
   };
+}
+
+function PrivacyConsent({ copy, href }) {
+  return (
+    <p className="mt-3 text-sm leading-6 text-gray-600">
+      {copy.privacyConsentLead}{" "}
+      <a className="font-semibold text-karm-charcoal underline" href={href}>
+        {copy.privacyConsentLink}
+      </a>
+      {copy.privacyConsentTail}
+    </p>
+  );
 }
 
 function PillarCard({ title, subtitle, explanation, steps, index, copy, isArabic }) {
@@ -149,6 +165,21 @@ export default function App() {
   const isArabic = language === "ar";
   const copy = content[language];
   const logo = logos[language];
+  const onPrivacy = /\/privacy(?:\/|\/index\.html)?$/.test(window.location.pathname);
+  const langQuery = language === "ar" ? "?lang=ar" : "";
+
+  function homeUrl(hash = "#top") {
+    if (!onPrivacy) return hash;
+    return `../${langQuery}${hash}`;
+  }
+
+  function privacyUrl() {
+    return onPrivacy ? `./${langQuery}` : `privacy/${langQuery}`;
+  }
+
+  function publicAsset(path) {
+    return onPrivacy ? `../${path}` : path;
+  }
   const localizedTemplates = templates.map((template) => localizeResource(template, language));
   const sectionLabelClass = isArabic ? "tracking-normal" : "uppercase tracking-[0.2em]";
 
@@ -200,9 +231,9 @@ export default function App() {
     <div className={isArabic ? "text-right" : "text-left"}>
       <header className="site-header sticky top-0 z-30 border-b border-gray-100 bg-white/90 backdrop-blur">
         <nav aria-label={isArabic ? "التنقل الرئيسي" : "Primary"} className="relative mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <a href="#top">
+          <a href={homeUrl("#top")}>
             <img
-              src={logo.src}
+              src={publicAsset(logo.src)}
               alt={logo.alt}
               width={logo.width}
               height={logo.height}
@@ -212,7 +243,7 @@ export default function App() {
           </a>
           <div className="desktop-nav text-sm font-medium text-gray-600">
             {copy.nav.map((item, index) => (
-              <a key={copy.navLinks[index]} className="hover:text-karm-red-ink" href={copy.navLinks[index]}>
+              <a key={copy.navLinks[index]} className="hover:text-karm-red-ink" href={homeUrl(copy.navLinks[index])}>
                 {item}
               </a>
             ))}
@@ -227,7 +258,7 @@ export default function App() {
               {copy.languageButton}
             </button>
             <a
-              href="#templates"
+              href={homeUrl("#templates")}
               className="header-toolkit flex h-11 items-center justify-center rounded-full bg-karm-charcoal px-5 text-sm font-semibold text-white shadow-soft transition hover:bg-gray-700"
             >
               {copy.getToolkit}
@@ -238,7 +269,7 @@ export default function App() {
                 {copy.nav.map((item, index) => (
                   <a
                     key={copy.navLinks[index]}
-                    href={copy.navLinks[index]}
+                    href={homeUrl(copy.navLinks[index])}
                     onClick={(event) => event.currentTarget.closest("details").removeAttribute("open")}
                   >
                     {item}
@@ -251,6 +282,26 @@ export default function App() {
       </header>
 
       <main id="main" tabIndex={-1}>
+        {onPrivacy ? (
+          <article className="mx-auto max-w-3xl px-5 py-16 lg:px-8">
+            <p className={`text-sm font-black ${sectionLabelClass} text-karm-red-ink`}>{copy.privacyLabel}</p>
+            <h1 className="privacy-title mt-4 max-w-3xl font-black text-karm-charcoal">{copy.privacyTitle}</h1>
+            <p className="mt-4 text-sm text-gray-600">
+              {copy.updatedLabel} <time dateTime={updatedISO}>{copy.updated}</time>
+            </p>
+            <div className="mt-8 space-y-6 text-lg leading-8 text-gray-600">
+              {copy.privacyParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <p className="mt-10">
+              <a className="font-semibold text-karm-charcoal underline" href={homeUrl("#top")}>
+                {copy.privacyBack}
+              </a>
+            </p>
+          </article>
+        ) : (
+        <>
         <section id="top" className="relative overflow-hidden border-b border-gray-100">
           <div className="hero-layout mx-auto grid min-h-[calc(100svh-96px)] max-w-7xl items-center gap-12 px-5 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
             <div>
@@ -289,7 +340,7 @@ export default function App() {
               <div className="absolute bottom-6 left-0 h-20 w-20 rounded-full bg-karm-green/25"></div>
               <div className="relative mx-auto max-w-lg rounded-[2rem] border border-gray-100 bg-white p-6 shadow-soft">
                 <div className="flex items-center border-b border-gray-100 pb-5">
-                  <img src={logo.src} alt="" width={logo.width} height={logo.height} className="h-auto w-full max-w-[380px]" />
+                  <img src={publicAsset(logo.src)} alt="" width={logo.width} height={logo.height} className="h-auto w-full max-w-[380px]" />
                 </div>
                 <div className="grid gap-4 pt-6">
                   {copy.heroCards.map((item, index) => (
@@ -439,7 +490,7 @@ export default function App() {
                   </div>
                   {downloadsUnlocked ? (
                     <a
-                      href={template.fileUrl}
+                      href={publicAsset(template.fileUrl)}
                       download={template.downloadName}
                       onClick={() => trackDownload(template)}
                       className="mt-8 rounded-full bg-karm-red-ink px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-[#be2e2e]"
@@ -447,13 +498,16 @@ export default function App() {
                       {copy.downloadNow}
                     </a>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={openDownload}
-                      className="mt-8 rounded-full bg-karm-charcoal px-5 py-3 text-sm font-bold text-white transition hover:bg-gray-700"
-                    >
-                      {copy.fillDownload}
-                    </button>
+                    <div className="mt-8">
+                      <button
+                        type="button"
+                        onClick={openDownload}
+                        className="w-full rounded-full bg-karm-charcoal px-5 py-3 text-sm font-bold text-white transition hover:bg-gray-700"
+                      >
+                        {copy.fillDownload}
+                      </button>
+                      <PrivacyConsent copy={copy} href={privacyUrl()} />
+                    </div>
                   )}
                 </article>
               ))}
@@ -497,7 +551,7 @@ export default function App() {
               >
                 <div className="video-ratio relative flex items-center justify-center overflow-hidden bg-karm-charcoal">
                   <img
-                    src={video.thumbnail}
+                    src={publicAsset(video.thumbnail)}
                     alt={isArabic ? video.altAr : video.alt}
                     width={video.width}
                     height={video.height}
@@ -527,15 +581,18 @@ export default function App() {
               <h2 className="mt-3 text-3xl font-black tracking-normal text-karm-charcoal">{copy.feedbackTitle}</h2>
               <p className="mt-3 leading-7 text-gray-600">{copy.feedbackText}</p>
             </div>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-0">
-              <a
-                href={feedbackUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="rounded-full bg-karm-charcoal px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-gray-700"
-              >
-                {copy.feedbackButton}
-              </a>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-start md:mt-0">
+              <div className="max-w-xs">
+                <a
+                  href={feedbackUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="block rounded-full bg-karm-charcoal px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-gray-700"
+                >
+                  {copy.feedbackButton}
+                </a>
+                <PrivacyConsent copy={copy} href={privacyUrl()} />
+              </div>
               <a
                 href={karmWebsiteUrl}
                 target="_blank"
@@ -565,13 +622,15 @@ export default function App() {
             </div>
           </div>
         </section>
+        </>
+        )}
       </main>
 
       <footer className="border-t border-gray-100">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 lg:px-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap items-center gap-4">
-              <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="footer-logo" />
+              <img src={publicAsset(logo.src)} alt={logo.alt} width={logo.width} height={logo.height} className="footer-logo" />
               <span className="font-semibold text-karm-charcoal">{copy.footerText}</span>
             </div>
             <p className="max-w-md text-sm text-gray-600">{copy.footerNote}</p>
@@ -588,8 +647,11 @@ export default function App() {
             <p>
               {copy.updatedLabel} <time dateTime={updatedISO}>{copy.updated}</time>
             </p>
-            <a className="font-semibold text-karm-charcoal underline" href="#feedback">
+            <a className="font-semibold text-karm-charcoal underline" href={homeUrl("#feedback")}>
               {copy.feedbackLink}
+            </a>
+            <a className="font-semibold text-karm-charcoal underline" href={privacyUrl()}>
+              {copy.privacyFooterLink}
             </a>
           </div>
         </div>

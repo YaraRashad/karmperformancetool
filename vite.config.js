@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -10,5 +11,11 @@ export default defineConfig({
     outDir: "dist",
     assetsDir: "static",
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: resolve("index.html"),
+        privacy: resolve("privacy/index.html"),
+      },
+    },
   },
 });

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Privacy notice for the Karm Performance Management Toolkit. Karm collects access-form and feedback-form responses to measure and improve this free CSR initiative."
+    />
+    <title>Privacy notice – Karm Performance Management Toolkit</title>
+    <link rel="canonical" href="https://yararashad.github.io/karmperformancetool/privacy/" />
+    <link rel="alternate" hreflang="en" href="https://yararashad.github.io/karmperformancetool/privacy/" />
+    <link rel="alternate" hreflang="ar" href="https://yararashad.github.io/karmperformancetool/privacy/?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="https://yararashad.github.io/karmperformancetool/privacy/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#58595B" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Karm" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta property="og:title" content="Privacy notice – Karm Performance Management Toolkit" />
+    <meta
+      property="og:description"
+      content="How Karm uses responses from the toolkit access form and feedback form."
+    />
+    <meta property="og:url" content="https://yararashad.github.io/karmperformancetool/privacy/" />
+    <meta property="og:image" content="https://yararashad.github.io/karmperformancetool/og-image.png" />
+    <meta property="og:image:alt" content="Karm Performance Management Toolkit, a free CSR resource from Karm." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy notice – Karm Performance Management Toolkit" />
+    <meta
+      name="twitter:description"
+      content="How Karm uses responses from the toolkit access form and feedback form."
+    />
+    <meta name="twitter:image" content="https://yararashad.github.io/karmperformancetool/og-image.png" />
+    <style>
+      .skip-link {
+        position: absolute;
+        inset-inline-start: 1rem;
+        top: 0;
+        transform: translateY(-120%);
+        z-index: 100;
+        background: #58595b;
+        color: #fff;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .skip-link:focus {
+        transform: none;
+        top: 1rem;
+        outline: 3px solid #2d7994;
+        outline-offset: 3px;
+      }
+      .noscript-note {
+        max-width: 42rem;
+        margin: 2rem auto;
+        padding: 0 1.25rem;
+        font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+        color: #58595b;
+        line-height: 1.7;
+      }
+    </style>
+  </head>
+  <body>
+    <a id="skip-link" class="skip-link" href="#main">Skip to content</a>
+    <script>
+      (function () {
+        var lang = "en";
+        try {
+          var query = new URLSearchParams(window.location.search).get("lang");
+          var saved = localStorage.getItem("karm-lang");
+          if (query === "ar" || query === "en") lang = query;
+          else if (saved === "ar" || saved === "en") lang = saved;
+        } catch (error) {
+          lang = "en";
+        }
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        var skip = document.getElementById("skip-link");
+        if (skip) skip.textContent = lang === "ar" ? "تخطي إلى المحتوى" : "Skip to content";
+      })();
+    </script>
+    <noscript>
+      <article class="noscript-note">
+        <h1>Privacy notice – Karm Performance Management Toolkit</h1>
+        <p>Last updated 2 December 2026</p>
+        <p>Karm provides this toolkit free of charge as a CSR initiative.</p>
+        <p>When you complete the access form, we collect your full name, email address, organisation, role, country and sector. If you use the feedback form, we also collect your message.</p>
+        <p>We use this information to measure the reach of this initiative, understand which sectors benefit, and improve the toolkit. We may occasionally email you about updates to the toolkit; you can opt out at any time by replying to that email or through the feedback form.</p>
+        <p>Responses are stored in Microsoft Forms within Karm's Microsoft 365 environment and are accessible only to Karm's HR team. We never sell your data or share it with third parties.</p>
+        <p>We keep responses for as long as the initiative runs, and you can ask us to delete yours at any time through the feedback form.</p>
+        <p>This website does not use tracking cookies; it only stores your language preference in your browser.</p>
+      </article>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
