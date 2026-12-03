@@ -2,7 +2,7 @@
 
 Public website for Karm's free CSR Performance Management Toolkit. The page is bilingual (English and Arabic, including right-to-left layout) and explains the toolkit, the three performance pillars, and how to download the manual and template.
 
-Live site: https://yararashad.github.io/karmperformancetool/
+Live site: https://performancetoolkit.karmsolar.com/
 
 ## What is on the page
 
@@ -10,7 +10,7 @@ Live site: https://yararashad.github.io/karmperformancetool/
 - Toolkit downloads (Excel template and PDF manual, English and Arabic files)
 - English and Arabic training videos on YouTube, one embedded player for the language being viewed
 - Feedback and FAQ
-- Privacy notice: https://yararashad.github.io/karmperformancetool/privacy/ (Arabic: `?lang=ar`)
+- Privacy notice: https://performancetoolkit.karmsolar.com/privacy/ (Arabic: `?lang=ar`)
 - Anchors: `#top` `#about` `#pillars` `#initiative` `#templates` `#training` `#feedback` `#faq`
 
 The materials are free to use and adapt for non-commercial purposes, with credit to Karm.
@@ -22,7 +22,7 @@ Downloads stay locked until the visitor opens the short Microsoft Form and comes
 1. The visitor chooses **Open access form**. The form opens in a new tab: https://forms.cloud.microsoft/r/hD98dw9DaA
 2. After they submit, the form's confirmation link should send them to:
 
-   `https://yararashad.github.io/karmperformancetool/?access=approved#templates`
+   `https://performancetoolkit.karmsolar.com/?access=approved#templates`
 
 3. A visit with `?access=approved` unlocks both files in that browser. The site does not receive the form answers and does not check them. Anyone who has the approved link can download. That is intentional: the form is how Karm hears who is using the toolkit, and the link is the key.
 
@@ -62,26 +62,17 @@ npm run build
 npm run preview
 ```
 
-`npm run build` writes a static site to `dist/`. Asset URLs are relative, so the same folder works on the project Pages URL and on the local preview. `dist/` is not committed. GitHub Actions builds it on every push to `main`.
+`npm run build` writes a static site to `dist/`. Asset URLs are relative (`base: "./"`), so the same folder works at https://performancetoolkit.karmsolar.com/ and on the local preview. `dist/` is not committed. GitHub Actions builds it on every push to `main`.
 
 ## Deploy (GitHub Pages)
 
 The site is published by the workflow in `.github/workflows/pages.yml`. Pull requests only build. A push to `main` builds `dist/` and deploys it with GitHub Pages.
 
-Pages is still set to deploy the files on the `main` branch directly. That setting will serve this repository's source, which is not the built site, so it has to change **before** this update is merged:
+Pages source is already **GitHub Actions**, and the custom domain is https://performancetoolkit.karmsolar.com/. Leave that source as it is. Do not switch it back to "Deploy from a branch", and do not add a `CNAME` file: the Actions deployment does not need one.
 
-1. Open **Settings → Pages** for `YaraRashad/karmperformancetool`  
-   https://github.com/YaraRashad/karmperformancetool/settings/pages
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.  
-   Leave it there. Do not choose "Deploy from a branch".
-3. Merge the pull request. The **Deploy GitHub Pages** workflow runs and publishes `dist/`.
-4. If GitHub holds the first run for approval, open the **Actions** tab, approve **Deploy GitHub Pages**, and let it finish.
-
-Switch the source first, then merge. The previous deployment stays up until the workflow publishes the new one. Merging first, while Source is still "Deploy from a branch", would replace the live site with the unbuilt project.
-
-After that, every merge to `main` deploys on its own. No branch or folder setting to maintain.
+Every merge to `main` deploys on its own. GitHub redirects the previous project Pages address to the custom domain.
 
 ## Files that are not the website
 
 - `brand/` holds the full unused logo masters. They are not published.
-- `public/sitemap.xml` lists the English and Arabic URLs. `public/robots.txt` allows crawling and points at that sitemap. On a project site, crawlers do not read those files from `https://yararashad.github.io/karmperformancetool/`. They look at the host root (`https://yararashad.github.io/robots.txt`), which this repository cannot control. The sitemap can still be submitted by hand (for example in Search Console).
+- `public/sitemap.xml` lists the English and Arabic URLs. `public/robots.txt` allows crawling and points at that sitemap. Both are served from the custom-domain root: https://performancetoolkit.karmsolar.com/robots.txt and https://performancetoolkit.karmsolar.com/sitemap.xml.
