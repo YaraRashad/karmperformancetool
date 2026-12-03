@@ -1,4 +1,4 @@
-export const siteUrl = "https://yararashad.github.io/karmperformancetool/";
+export const siteUrl = "https://performancetoolkit.karmsolar.com/";
 export const feedbackUrl = "https://forms.cloud.microsoft/r/bkr8FtmFyi";
 export const microsoftFormUrl = "https://forms.cloud.microsoft/r/hD98dw9DaA";
 export const karmWebsiteUrl = "https://www.karmholding.com";
