@@ -47,13 +47,13 @@ npm run dev
 | --- | --- |
 | Wording, navigation, FAQ | `src/content.js` |
 | Layout or behaviour | `src/App.jsx` and `src/index.css` |
-| Colours | `tailwind.config.js` |
+| Colours and type | `src/index.css` and `src/fonts.css` |
 | Logos, downloads, training thumbnails, favicon, share image | `public/` |
 | Page title, description, Open Graph, hreflang | `index.html` |
 
-Logo colours (`#A7D542` green, `#55C4EB` blue, `#FAA626` orange, `#F24B4B` red) stay on large headings that already meet WCAG AA and on decorative bars and dots. Small text and white text on buttons use the darker `*-ink` and `*-strong` shades in `tailwind.config.js`. Those shades are the same hues, darkened until normal text clears 4.5:1 and large text clears 3:1. Putting the bright logo colours back on small text or on white button labels will fail contrast again.
+The page uses an editorial palette: paper `#FAF9F6`, cream `#F1EEE6`, ink `#1F1D1A`, terracotta `#C8553D`, sage `#5A6554`, parchment `#E8E0D2`, sand `#E4D9C8`, and umber `#3F3A34`. The parchment band is only the pillars section. Terracotta stays exact on large type and rules. Small terracotta text and the white label on the terracotta button use a slightly deeper shade of the same hue so they clear WCAG AA.
 
-Inter is not used. It was named in the old font stack but never loaded. The site uses the visitor's system fonts, including fonts that cover Arabic.
+Headings are Newsreader. Body text is Source Serif Pro. Labels, navigation, and buttons are Libre Franklin. Arabic headings and interface text use IBM Plex Sans Arabic, and Arabic body text uses Noto Naskh Arabic. The files are self-hosted woff2 subsets in `src/fonts.css`.
 
 ## Build
 

@@ -13,17 +13,6 @@ import {
   videos,
 } from "./content.js";
 
-const badgeClass = {
-  red: "border-karm-red-ink text-karm-red-ink bg-red-50",
-  green: "border-karm-green-ink text-karm-green-ink bg-lime-50",
-  blue: "border-karm-blue-ink text-karm-blue-ink bg-sky-50",
-  orange: "border-karm-orange-ink text-karm-orange-ink bg-orange-50",
-};
-
-const dotClass = ["bg-karm-red", "bg-karm-green", "bg-karm-blue", "bg-karm-orange"];
-const aboutBadgeClass = ["bg-karm-red-ink", "bg-karm-blue-ink", "bg-karm-green-ink"];
-const largeStepClass = ["text-karm-red", "text-karm-green-strong", "text-karm-blue-strong"];
-
 function resolveLanguage() {
   const params = new URLSearchParams(window.location.search);
   const query = params.get("lang");
@@ -100,51 +89,45 @@ function localizeResource(resource, language) {
   };
 }
 
+function closeMenu(event) {
+  event.currentTarget.closest("details")?.removeAttribute("open");
+}
+
 function PrivacyConsent({ copy, href }) {
   return (
-    <p className="mt-3 text-sm leading-6 text-gray-600">
+    <p className="small">
       {copy.privacyConsentLead}{" "}
-      <a className="font-semibold text-karm-charcoal underline" href={href}>
-        {copy.privacyConsentLink}
-      </a>
+      <a href={href}>{copy.privacyConsentLink}</a>
       {copy.privacyConsentTail}
     </p>
   );
 }
 
-function PillarCard({ title, subtitle, explanation, steps, index, copy, isArabic }) {
-  const [open, setOpen] = useState(false);
+function PillarCard({ title, subtitle, explanation, steps, index, copy }) {
+  const [open, setOpen] = useState(true);
   const panelId = `pillar-panel-${index}`;
 
   return (
-    <article className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-      <div aria-hidden="true" className={`mb-6 h-1.5 w-12 rounded-full ${dotClass[index]}`}></div>
-      <h3 className="text-xl font-black text-karm-charcoal">{title}</h3>
-      <p className="mt-3 text-lg italic leading-7 text-gray-600">{subtitle}</p>
+    <article>
+      <p className="tag">{title}</p>
+      <h3>{subtitle}</h3>
       <button
         type="button"
-        className="pillar-toggle-btn mt-6"
+        className="more"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
         <span>{open ? copy.showLess : copy.learnMore}</span>
-        <span aria-hidden="true" className={open ? "pillar-plus is-open" : "pillar-plus"}>
+        <b aria-hidden="true" className={open ? "is-open" : undefined}>
           +
-        </span>
+        </b>
       </button>
-      <div id={panelId} hidden={!open} className="mt-4 border-t border-gray-100 pt-5">
-        <p className="leading-7 text-gray-600">{explanation}</p>
-        <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-3 text-sm font-bold text-karm-charcoal">
-          {steps.map((step, stepIndex) => (
-            <li key={`${index}-${stepIndex}`} className="flex items-center gap-2">
-              {stepIndex > 0 && (
-                <span aria-hidden="true" className="text-gray-600">
-                  {isArabic ? "←" : "→"}
-                </span>
-              )}
-              <span className="rounded-md bg-gray-50 px-2 py-1">{step}</span>
-            </li>
+      <div id={panelId} hidden={!open}>
+        <p className="explanation">{explanation}</p>
+        <ol className="flow">
+          {steps.map((step) => (
+            <li key={step}>{step}</li>
           ))}
         </ol>
       </div>
@@ -165,6 +148,7 @@ export default function App() {
   const logo = logos[language];
   const onPrivacy = /\/privacy(?:\/|\/index\.html)?$/.test(window.location.pathname);
   const langQuery = language === "ar" ? "?lang=ar" : "";
+  const heroNumerals = isArabic ? ["١", "٢", "٣"] : ["I", "II", "III"];
 
   function homeUrl(hash = "#top") {
     if (!onPrivacy) return hash;
@@ -178,8 +162,8 @@ export default function App() {
   function publicAsset(path) {
     return onPrivacy ? `../${path}` : path;
   }
+
   const localizedTemplates = templates.map((template) => localizeResource(template, language));
-  const sectionLabelClass = isArabic ? "tracking-normal" : "uppercase tracking-[0.2em]";
 
   useEffect(() => {
     applyLanguage(language);
@@ -226,418 +210,356 @@ export default function App() {
   }
 
   return (
-    <div className={isArabic ? "text-right" : "text-left"}>
-      <header className="site-header sticky top-0 z-30 border-b border-gray-100 bg-white/90 backdrop-blur">
-        <nav aria-label={isArabic ? "التنقل الرئيسي" : "Primary"} className="relative mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <a href={homeUrl("#top")}>
+    <>
+      <header className="mast">
+        <div className="wrap mast-in">
+          <a className="brand" href={homeUrl("#top")}>
             <img
               src={publicAsset(logo.src)}
               alt={logo.alt}
               width={logo.width}
               height={logo.height}
-              className="site-logo"
               fetchPriority="high"
             />
           </a>
-          <div className="desktop-nav text-sm font-medium text-gray-600">
+          <nav className="desktop-nav" aria-label={isArabic ? "التنقل الرئيسي" : "Primary"}>
             {copy.nav.map((item, index) => (
-              <a key={copy.navLinks[index]} className="hover:text-karm-red-ink" href={homeUrl(copy.navLinks[index])}>
+              <a key={copy.navLinks[index]} href={homeUrl(copy.navLinks[index])}>
                 {item}
               </a>
             ))}
-          </div>
-          <div className="header-actions flex items-center gap-3">
+          </nav>
+          <div className="act">
             <button
               type="button"
+              className="lang"
               onClick={() => setLanguage(isArabic ? "en" : "ar")}
               aria-label={copy.languageName}
-              className="h-11 px-2 text-sm font-bold text-karm-charcoal underline-offset-4 transition hover:text-karm-red-ink hover:underline"
             >
               {copy.languageButton}
             </button>
-            <a
-              href={homeUrl("#templates")}
-              className="header-toolkit flex h-11 items-center justify-center rounded-full bg-karm-charcoal px-5 text-sm font-semibold text-white shadow-soft transition hover:bg-gray-700"
-            >
+            <a className="btn primary sm header-toolkit" href={homeUrl("#templates")}>
               {copy.getToolkit}
             </a>
             <details className="mobile-nav">
-              <summary>{copy.menu}</summary>
+              <summary className="btn ghost sm">{copy.menu}</summary>
               <div className="mobile-links">
+                <a href={homeUrl("#templates")} onClick={closeMenu}>
+                  {copy.getToolkit}
+                </a>
                 {copy.nav.map((item, index) => (
-                  <a
-                    key={copy.navLinks[index]}
-                    href={homeUrl(copy.navLinks[index])}
-                    onClick={(event) => event.currentTarget.closest("details").removeAttribute("open")}
-                  >
+                  <a key={copy.navLinks[index]} href={homeUrl(copy.navLinks[index])} onClick={closeMenu}>
                     {item}
                   </a>
                 ))}
               </div>
             </details>
           </div>
-        </nav>
+        </div>
       </header>
 
       <main id="main" tabIndex={-1}>
         {onPrivacy ? (
-          <article className="mx-auto max-w-3xl px-5 py-16 lg:px-8">
-            <p className={`text-sm font-black ${sectionLabelClass} text-karm-red-ink`}>{copy.privacyLabel}</p>
-            <h1 className="privacy-title mt-4 max-w-3xl font-black text-karm-charcoal">{copy.privacyTitle}</h1>
-            <p className="mt-4 text-sm text-gray-600">
+          <article className="privacy">
+            <p className="kicker">{copy.privacyLabel}</p>
+            <h1 className="privacy-title">{copy.privacyTitle}</h1>
+            <p className="meta">
               {copy.updatedLabel} <time dateTime={updatedISO}>{copy.updated}</time>
             </p>
-            <div className="mt-8 space-y-6 text-lg leading-8 text-gray-600">
+            <div className="prose">
               {copy.privacyParagraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <p className="mt-10">
-              <a className="font-semibold text-karm-charcoal underline" href={homeUrl("#top")}>
-                {copy.privacyBack}
-              </a>
-            </p>
+            <a className="back-link" href={homeUrl("#top")}>
+              {copy.privacyBack}
+            </a>
           </article>
         ) : (
-        <>
-        <section id="top" className="relative overflow-hidden border-b border-gray-100">
-          <div className="hero-layout mx-auto grid min-h-[calc(100svh-96px)] max-w-7xl items-center gap-12 px-5 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
-            <div>
-              <div className="mb-7 inline-flex items-center gap-3 text-sm font-semibold text-gray-600">
-                <span className="h-2.5 w-2.5 rounded-full bg-karm-red"></span>
-                {copy.heroBadge}
-              </div>
-              <h1 className="max-w-4xl text-5xl font-black leading-[1.02] tracking-normal text-karm-charcoal md:text-7xl">
-                {isArabic ? (
-                  <>
-                    {copy.heroTitle[0]} <span className="text-karm-green-strong">{copy.heroTitle[1]}</span>.
-                  </>
-                ) : (
-                  <>
-                    {copy.heroTitle[0]} <span className="text-karm-red">{copy.heroTitle[1]}</span> {copy.heroTitle[2]}{" "}
-                    <span className="text-karm-green-strong">{copy.heroTitle[3]}</span>.
-                  </>
-                )}
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-gray-600">{copy.heroText}</p>
-              <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="#templates" className="rounded-full bg-karm-red-ink px-7 py-4 text-center text-sm font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-[#be2e2e]">
-                  {copy.downloadTemplates}
-                </a>
-                <a href="#training" className="rounded-full border border-gray-300 px-7 py-4 text-center text-sm font-bold text-karm-charcoal transition hover:border-karm-blue-ink hover:text-karm-blue-ink">
-                  {copy.watchTraining}
-                </a>
-                <a href="#templates" className="rounded-full border border-karm-blue-ink bg-white px-7 py-4 text-center text-sm font-bold text-karm-blue-ink transition hover:bg-karm-blue-ink hover:text-white">
-                  {copy.downloadManual}
-                </a>
-              </div>
-            </div>
-
-            <div className="relative pb-12">
-              <div className="absolute right-2 top-0 h-24 w-24 rounded-full bg-karm-blue/20"></div>
-              <div className="absolute bottom-6 left-0 h-20 w-20 rounded-full bg-karm-green/25"></div>
-              <div className="relative mx-auto max-w-lg rounded-[2rem] border border-gray-100 bg-white p-6 shadow-soft">
-                <div className="flex items-center border-b border-gray-100 pb-5">
-                  <img src={publicAsset(logo.src)} alt="" width={logo.width} height={logo.height} className="h-auto w-full max-w-[380px]" />
+          <>
+            <section id="top" className="hero">
+              <div className="wrap hero-in">
+                <div>
+                  <p className="kicker">{copy.heroBadge}</p>
+                  <h1>
+                    {isArabic ? (
+                      <>
+                        {copy.heroTitle[0]} <em>{copy.heroTitle[1]}</em>.
+                      </>
+                    ) : (
+                      <>
+                        {copy.heroTitle[0]} <em>{copy.heroTitle[1]}</em> {copy.heroTitle[2]}{" "}
+                        <em className="sage">{copy.heroTitle[3]}</em>.
+                      </>
+                    )}
+                  </h1>
+                  <p className="dek">{copy.heroText}</p>
+                  <div className="row">
+                    <a className="btn warm" href="#templates">
+                      {copy.downloadTemplates}
+                    </a>
+                    <a className="btn ghost" href="#training">
+                      {copy.watchTraining}
+                    </a>
+                    <a className="btn ghost" href="#templates">
+                      {copy.downloadManual}
+                    </a>
+                  </div>
                 </div>
-                <div className="grid gap-4 pt-6">
-                  {copy.heroCards.map((item, index) => (
-                    <div key={item} className="flex items-center gap-4 border-b border-gray-100 px-1 py-4 last:border-b-0">
-                      <div className={`h-3 w-3 shrink-0 rounded-full ${dotClass[index]}`}></div>
-                      <div>
-                        <p className="font-bold text-karm-charcoal">{item}</p>
-                        <p className="text-sm text-gray-600">{copy.heroCardText[index]}</p>
-                      </div>
-                    </div>
+                <aside className="card-hero">
+                  <ol>
+                    {copy.heroCards.map((item, index) => (
+                      <li key={item}>
+                        <span className="numeral">{heroNumerals[index]}</span>
+                        <div>
+                          <h3>{item}</h3>
+                          <p>{copy.heroCardText[index]}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </aside>
+              </div>
+            </section>
+
+            <section id="about" className="sec">
+              <div className="wrap two">
+                <div>
+                  <p className="kicker">{copy.aboutLabel}</p>
+                  <h2>{copy.aboutTitle}</h2>
+                  <p className="lead">{copy.aboutParagraphs[0]}</p>
+                  <p className="body-copy">{copy.aboutParagraphs[1]}</p>
+                </div>
+                <div className="trio">
+                  {copy.aboutCards.map(([title, text], index) => (
+                    <article key={title}>
+                      <span className="num">{String(index + 1).padStart(2, "0")}</span>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </article>
                   ))}
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        <section id="about" className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-            <div>
-              <div className="mb-7 flex items-center gap-4">
-                <p className={`text-sm font-black ${sectionLabelClass} text-karm-red-ink`}>{copy.aboutLabel}</p>
-                <span className="hidden h-px w-16 bg-karm-red sm:block"></span>
+            <section id="pillars" aria-labelledby="pillars-heading" className="sec band">
+              <div className="wrap">
+                <p className="kicker">{copy.pillarsLabel}</p>
+                <h2 id="pillars-heading">{copy.pillarsTitle}</h2>
+                <div className="pillars">
+                  {copy.pillars.map(([title, subtitle, explanation, steps], index) => (
+                    <PillarCard
+                      key={title}
+                      title={title}
+                      subtitle={subtitle}
+                      explanation={explanation}
+                      steps={steps}
+                      index={index}
+                      copy={copy}
+                    />
+                  ))}
+                </div>
+                <p className="closing">{copy.pillarsClosing}</p>
               </div>
-              <h2 className="max-w-xl text-4xl font-black leading-tight tracking-normal text-karm-charcoal md:text-5xl">
-                {copy.aboutTitle}
-              </h2>
-              <div className="mt-7 max-w-3xl space-y-6 text-lg leading-8 text-gray-600">
-                {copy.aboutParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+            </section>
+
+            <section id="initiative" className="sec">
+              <div className="wrap two">
+                <div>
+                  <p className="kicker">{copy.initiativeLabel}</p>
+                  <h2>{copy.initiativeTitle}</h2>
+                </div>
+                <div className="trio">
+                  {copy.initiativeItems.map(([title, text], index) => (
+                    <article key={title}>
+                      <span className="num">{String(index + 1).padStart(2, "0")}</span>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </article>
+                  ))}
+                </div>
               </div>
-            </div>
-            <div className="grid gap-5">
-              {copy.aboutCards.map(([title, text], index) => (
-                <article key={title} className="rounded-lg border border-gray-200 bg-gray-50 p-6 shadow-sm">
-                  <div className="flex items-center gap-4">
-                    <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-black text-white ${aboutBadgeClass[index]}`}>
-                      0{index + 1}
-                    </div>
-                    <h3 className="min-w-0 text-xl font-black text-karm-charcoal">{title}</h3>
+            </section>
+
+            <section className="sec cream">
+              <div className="wrap">
+                <p className="kicker">{copy.audienceLabel}</p>
+                <h2>{copy.audienceTitle}</h2>
+                <div className="quad stack">
+                  {copy.audienceItems.map(([title, text]) => (
+                    <article key={title}>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section className="sec">
+              <div className="wrap">
+                <p className="kicker">{copy.howLabel}</p>
+                <h2>{copy.howTitle}</h2>
+                <div className="trio stack">
+                  {copy.howSteps.map(([title, text], index) => (
+                    <article key={title}>
+                      <span className="num">{String(index + 1).padStart(2, "0")}</span>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section id="templates" className="sec cream">
+              <div className="wrap">
+                <p className="kicker">{copy.downloadsKicker}</p>
+                <h2>{copy.templatesLabel}</h2>
+                <p className="lead">{copy.templatesTitle}</p>
+                <p className="note">{copy.accessNote}</p>
+                {notice && (
+                  <p className="note" role="status">
+                    {notice}
+                  </p>
+                )}
+                <div className="dl">
+                  {localizedTemplates.map((template) => (
+                    <article key={template.id}>
+                      <span className="chip">{template.format}</span>
+                      <h3>{template.name}</h3>
+                      <p>{template.description}</p>
+                      {downloadsUnlocked ? (
+                        <a
+                          className="btn primary block"
+                          href={publicAsset(template.fileUrl)}
+                          download={template.downloadName}
+                          onClick={() => trackDownload(template)}
+                        >
+                          {copy.downloadNow}
+                        </a>
+                      ) : (
+                        <>
+                          <button type="button" className="btn primary block" onClick={openDownload}>
+                            {copy.fillDownload}
+                          </button>
+                          <PrivacyConsent copy={copy} href={privacyUrl()} />
+                        </>
+                      )}
+                    </article>
+                  ))}
+                </div>
+                <div className="share">
+                  <p>{copy.sharePrompt}</p>
+                  <a
+                    className="btn ghost"
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareTarget())}`}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {copy.shareLinkedIn}
+                  </a>
+                  <button type="button" className="btn ghost" onClick={copyToolkitLink}>
+                    {copy.copyLink}
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section id="training" className="sec">
+              <div className="wrap two even">
+                <div>
+                  <p className="kicker">{copy.trainingKicker}</p>
+                  <h2>{copy.trainingLabel}</h2>
+                  <p className="lead">{copy.trainingTitle}</p>
+                  <h3 className="video-title">{videos[language].title}</h3>
+                  <a className="btn ghost" href={videos[language].watchUrl} target="_blank" rel="noopener noreferrer">
+                    {copy.watchOnYouTube}
+                  </a>
+                </div>
+                <div className="video">
+                  <div className="video-ratio">
+                    <iframe
+                      src={videos[language].embedUrl}
+                      title={videos[language].title}
+                      loading="lazy"
+                      allowFullScreen
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
                   </div>
-                  <p className="mt-3 leading-7 text-gray-600">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="pillars" aria-labelledby="pillars-heading" className="border-y border-gray-100 bg-gray-50 px-5 py-20 lg:px-8">
-          <div className="mx-auto max-w-7xl">
-            <p className={`text-sm font-black ${sectionLabelClass} text-karm-red-ink`}>{copy.pillarsLabel}</p>
-            <h2 id="pillars-heading" className="mt-4 text-4xl font-black text-karm-charcoal">
-              {copy.pillarsTitle}
-            </h2>
-            <div className="mt-10 grid items-start gap-6 lg:grid-cols-3">
-              {copy.pillars.map(([title, subtitle, explanation, steps], index) => (
-                <PillarCard
-                  key={title}
-                  title={title}
-                  subtitle={subtitle}
-                  explanation={explanation}
-                  steps={steps}
-                  index={index}
-                  copy={copy}
-                  isArabic={isArabic}
-                />
-              ))}
-            </div>
-            <p className="mt-8 max-w-4xl text-lg leading-8 text-gray-600">{copy.pillarsClosing}</p>
-          </div>
-        </section>
-
-        <section id="initiative" className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <p className={`text-sm font-black ${sectionLabelClass} text-karm-red-ink`}>{copy.initiativeLabel}</p>
-              <h2 className="mt-4 text-4xl font-black tracking-normal text-karm-charcoal">{copy.initiativeTitle}</h2>
-            </div>
-            <div className="grid gap-5 md:grid-cols-3">
-              {copy.initiativeItems.map(([title, text], index) => (
-                <article key={title} className="border-t-4 border-gray-200 pt-5">
-                  <span className={`text-3xl font-black ${largeStepClass[index]}`}>0{index + 1}</span>
-                  <h3 className="mt-5 text-xl font-black text-karm-charcoal">{title}</h3>
-                  <p className="mt-3 leading-7 text-gray-600">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-gray-50 py-16">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <p className={`text-sm font-black ${sectionLabelClass} text-karm-blue-ink`}>{copy.audienceLabel}</p>
-            <h2 className="mt-4 max-w-3xl text-4xl font-black tracking-normal text-karm-charcoal">{copy.audienceTitle}</h2>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {copy.audienceItems.map(([title, text], index) => (
-                <article key={title} className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-                  <div className={`mb-5 h-2 w-14 rounded-full ${dotClass[index]}`}></div>
-                  <h3 className="text-xl font-black text-karm-charcoal">{title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-gray-600">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
-          <div className="mb-10 max-w-3xl">
-            <p className={`text-sm font-black ${sectionLabelClass} text-karm-orange-ink`}>{copy.howLabel}</p>
-            <h2 className="mt-4 text-4xl font-black tracking-normal text-karm-charcoal">{copy.howTitle}</h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {copy.howSteps.map(([title, text], index) => (
-              <article key={title} className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-                <span className={`text-4xl font-black ${largeStepClass[index]}`}>0{index + 1}</span>
-                <h3 className="mt-6 text-xl font-black text-karm-charcoal">{title}</h3>
-                <p className="mt-3 leading-7 text-gray-600">{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="templates" className="bg-gray-50 py-20">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <p className={`text-sm font-black ${sectionLabelClass} text-karm-green-ink`}>{copy.templatesLabel}</p>
-                <h2 className="mt-4 max-w-3xl text-4xl font-black tracking-normal text-karm-charcoal">{copy.templatesTitle}</h2>
-                <p className="mt-4 max-w-2xl leading-7 text-gray-600">{copy.accessNote}</p>
+                </div>
               </div>
-              {notice && (
-                <p className="max-w-sm rounded-2xl border border-karm-green/40 bg-white px-5 py-4 text-sm font-semibold text-gray-600 shadow-sm">
-                  {notice}
-                </p>
-              )}
-            </div>
-            <div className="mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
-              {localizedTemplates.map((template) => (
-                <article key={template.id} className="flex min-h-[280px] flex-col justify-between rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-                  <div>
-                    <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-black ${badgeClass[template.color]}`}>
-                      {template.format}
-                    </span>
-                    <h3 className="mt-6 text-2xl font-black text-karm-charcoal">{template.name}</h3>
-                    <p className="mt-4 leading-7 text-gray-600">{template.description}</p>
-                  </div>
-                  {downloadsUnlocked ? (
-                    <a
-                      href={publicAsset(template.fileUrl)}
-                      download={template.downloadName}
-                      onClick={() => trackDownload(template)}
-                      className="mt-8 rounded-full bg-karm-red-ink px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-[#be2e2e]"
-                    >
-                      {copy.downloadNow}
+            </section>
+
+            <section id="feedback" className="sec">
+              <div className="wrap two even">
+                <div>
+                  <p className="kicker">{copy.feedbackLabel}</p>
+                  <h2>{copy.feedbackTitle}</h2>
+                </div>
+                <div>
+                  <p className="lead">{copy.feedbackText}</p>
+                  <div className="actions">
+                    <a className="btn warm" href={feedbackUrl} target="_blank" rel="noreferrer noopener">
+                      {copy.feedbackButton}
                     </a>
-                  ) : (
-                    <div className="mt-8">
-                      <button
-                        type="button"
-                        onClick={openDownload}
-                        className="w-full rounded-full bg-karm-charcoal px-5 py-3 text-sm font-bold text-white transition hover:bg-gray-700"
-                      >
-                        {copy.fillDownload}
-                      </button>
-                      <PrivacyConsent copy={copy} href={privacyUrl()} />
-                    </div>
-                  )}
-                </article>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between">
-              <p className="font-bold text-karm-charcoal">{copy.sharePrompt}</p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareTarget())}`}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="rounded-full border border-karm-blue-ink px-5 py-3 text-center text-sm font-bold text-karm-blue-ink transition hover:bg-karm-blue-ink hover:text-white"
-                >
-                  {copy.shareLinkedIn}
-                </a>
-                <button
-                  type="button"
-                  onClick={copyToolkitLink}
-                  className="rounded-full border border-gray-300 px-5 py-3 text-sm font-bold text-karm-charcoal transition hover:border-karm-red-ink hover:text-karm-red-ink"
-                >
-                  {copy.copyLink}
-                </button>
+                    <a className="btn ghost" href={karmWebsiteUrl} target="_blank" rel="noreferrer noopener">
+                      {copy.karmWebsite}
+                    </a>
+                  </div>
+                  <PrivacyConsent copy={copy} href={privacyUrl()} />
+                </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        <section id="training" className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-          <div className="mb-10 max-w-3xl">
-            <p className={`text-sm font-black ${sectionLabelClass} text-karm-blue-ink`}>{copy.trainingLabel}</p>
-            <h2 className="mt-4 text-4xl font-black tracking-normal text-karm-charcoal">{copy.trainingTitle}</h2>
-          </div>
-          <div className="max-w-4xl overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-            <div className="video-ratio bg-karm-charcoal">
-              <iframe
-                src={videos[language].embedUrl}
-                title={videos[language].title}
-                loading="lazy"
-                allowFullScreen
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            </div>
-            <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-              <h3 className="text-xl font-black text-karm-charcoal">{videos[language].title}</h3>
-              <a
-                href={videos[language].watchUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-karm-blue-ink px-5 py-3 text-center text-sm font-bold text-karm-blue-ink transition hover:bg-karm-blue-ink hover:text-white"
-              >
-                {copy.watchOnYouTube}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section id="feedback" className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
-          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm md:flex md:items-center md:justify-between md:gap-8">
-            <div className="max-w-2xl">
-              <p className={`text-sm font-black ${sectionLabelClass} text-karm-green-ink`}>{copy.feedbackLabel}</p>
-              <h2 className="mt-3 text-3xl font-black tracking-normal text-karm-charcoal">{copy.feedbackTitle}</h2>
-              <p className="mt-3 leading-7 text-gray-600">{copy.feedbackText}</p>
-            </div>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-start md:mt-0">
-              <div className="max-w-xs">
-                <a
-                  href={feedbackUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="block rounded-full bg-karm-charcoal px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-gray-700"
-                >
-                  {copy.feedbackButton}
-                </a>
-                <PrivacyConsent copy={copy} href={privacyUrl()} />
+            <section id="faq" className="sec">
+              <div className="wrap two">
+                <div>
+                  <p className="kicker">{copy.faqLabel}</p>
+                  <h2>{copy.faqTitle}</h2>
+                </div>
+                <div className="faq">
+                  {copy.faqs.map(([question, answer]) => (
+                    <article key={question}>
+                      <h3>{question}</h3>
+                      <p>{answer}</p>
+                    </article>
+                  ))}
+                </div>
               </div>
-              <a
-                href={karmWebsiteUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="rounded-full border border-gray-300 px-6 py-3 text-center text-sm font-bold text-karm-charcoal transition hover:border-karm-red-ink hover:text-karm-red-ink"
-              >
-                {copy.karmWebsite}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" className="bg-gray-50 py-20">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <div className="mb-10 max-w-3xl">
-              <p className={`text-sm font-black ${sectionLabelClass} text-karm-red-ink`}>{copy.faqLabel}</p>
-              <h2 className="mt-4 text-4xl font-black tracking-normal text-karm-charcoal">{copy.faqTitle}</h2>
-            </div>
-            <div className="grid gap-5 md:grid-cols-2">
-              {copy.faqs.map(([question, answer], index) => (
-                <article key={question} className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-                  <div className={`mb-4 h-2 w-16 rounded-full ${dotClass[index]}`}></div>
-                  <h3 className="text-xl font-black text-karm-charcoal">{question}</h3>
-                  <p className="mt-3 leading-7 text-gray-600">{answer}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        </>
+            </section>
+          </>
         )}
       </main>
 
-      <footer className="border-t border-gray-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 lg:px-8">
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap items-center gap-4">
-              <img src={publicAsset(logo.src)} alt={logo.alt} width={logo.width} height={logo.height} className="footer-logo" />
-              <span className="font-semibold text-karm-charcoal">{copy.footerText}</span>
+      <footer className="foot">
+        <div className="wrap">
+          <div className="foot-top">
+            <img
+              className="foot-logo"
+              src={publicAsset(logo.src)}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
+            />
+            <div>
+              <p className="foot-title">{copy.footerText}</p>
+              <p>{copy.footerNote}</p>
             </div>
-            <p className="max-w-md text-sm text-gray-600">{copy.footerNote}</p>
           </div>
-          <div className="flex flex-col gap-2 border-t border-gray-100 pt-5 text-sm text-gray-600 md:flex-row md:flex-wrap md:items-center md:gap-x-5">
+          <div className="foot-bot">
             <p>{copy.usageRights}</p>
             <p>
               {copy.updatedLabel} <time dateTime={updatedISO}>{copy.updated}</time>
             </p>
-            <a className="font-semibold text-karm-charcoal underline" href={homeUrl("#feedback")}>
-              {copy.feedbackLink}
-            </a>
-            <a className="font-semibold text-karm-charcoal underline" href={privacyUrl()}>
-              {copy.privacyFooterLink}
-            </a>
+            <p className="foot-links">
+              <a href={homeUrl("#feedback")}>{copy.feedbackLink}</a>
+              <a href={privacyUrl()}>{copy.privacyFooterLink}</a>
+            </p>
           </div>
         </div>
       </footer>
-    </div>
+    </>
   );
 }
