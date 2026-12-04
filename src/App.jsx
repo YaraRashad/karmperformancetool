@@ -9,6 +9,7 @@ import {
   siteUrl,
   storageKey,
   templates,
+  unlockKey,
   updatedISO,
   videos,
 } from "./content.js";
@@ -139,9 +140,22 @@ export default function App() {
   const [language, setLanguage] = useState(resolveLanguage);
   const [impact, setImpact] = useState(loadImpact);
   const [notice, setNotice] = useState("");
-  const [downloadsUnlocked] = useState(
-    () => new URLSearchParams(window.location.search).get("access") === "approved",
-  );
+  const [downloadsUnlocked] = useState(() => {
+    const approved = new URLSearchParams(window.location.search).get("access") === "approved";
+    if (approved) {
+      try {
+        localStorage.setItem(unlockKey, "1");
+      } catch {
+        /* private mode */
+      }
+      return true;
+    }
+    try {
+      return localStorage.getItem(unlockKey) === "1";
+    } catch {
+      return false;
+    }
+  });
 
   const isArabic = language === "ar";
   const copy = content[language];

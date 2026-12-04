@@ -24,13 +24,13 @@ Downloads stay locked until the visitor opens the short Microsoft Form and comes
 
    `https://performancetoolkit.karmsolar.com/?access=approved#templates`
 
-3. A visit with `?access=approved` unlocks both files in that browser. The site does not receive the form answers and does not check them. Anyone who has the approved link can download. That is intentional: the form is how Karm hears who is using the toolkit, and the link is the key.
+3. A visit with `?access=approved` unlocks both files in that browser and remembers the approval in `localStorage` (`karm-downloads-unlocked`), so a later visit without the query stays unlocked. The site does not receive the form answers and does not check them. Anyone who has the approved link can download. That is intentional: the form is how Karm hears who is using the toolkit, and the link is the key. Clicking **Open access form** does not unlock the files by itself.
 
 Feedback uses a separate form: https://forms.cloud.microsoft/r/bkr8FtmFyi — linked from the feedback section and the footer. The footer does not publish an email address.
 
 Language: `?lang=ar` opens the Arabic page (shareable). `?lang=en` opens English. The choice is also stored in `localStorage` under `karm-lang`, and the address bar is updated when someone uses the language button. `?access=approved` and `?lang=ar` can be used together. The same query works on the privacy notice.
 
-The site does not set cookies. The browser stores the language choice (`karm-lang`) and a local download count (`karm-toolkit-impact`). Those values stay on the device.
+The site does not set cookies. The browser stores the language choice (`karm-lang`), whether downloads were unlocked (`karm-downloads-unlocked`), and a local download count (`karm-toolkit-impact`). Those values stay on the device.
 
 ## Edit the site
 
