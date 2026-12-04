@@ -4,6 +4,7 @@ export const microsoftFormUrl = "https://forms.cloud.microsoft/r/hD98dw9DaA";
 export const karmWebsiteUrl = "https://www.karmholding.com";
 export const storageKey = "karm-toolkit-impact";
 export const langKey = "karm-lang";
+export const unlockKey = "karm-downloads-unlocked";
 export const updatedISO = "2026-12-02";
 
 export const videos = {
