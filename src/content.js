@@ -5,7 +5,7 @@ export const karmWebsiteUrl = "https://www.karmholding.com";
 export const storageKey = "karm-toolkit-impact";
 export const langKey = "karm-lang";
 export const unlockKey = "karm-downloads-unlocked";
-export const updatedISO = "2026-12-02";
+export const updatedISO = "2026-12-04";
 
 export const videos = {
   en: {
@@ -167,7 +167,7 @@ export const content = {
       "You will be asked to complete a short Microsoft Form. Karm uses the responses to understand reach and improve this CSR resource.",
     usageRights: "© 2026 Karm. Free for internal use by any organization, with credit to Karm. Not for resale.",
     updatedLabel: "Updated",
-    updated: "2 December 2026",
+    updated: "4 December 2026",
     feedbackLink: "Feedback",
     privacyLabel: "Privacy",
     privacyTitle: "Privacy notice – Karm Performance Management Toolkit",
@@ -285,7 +285,7 @@ export const content = {
       "سيُطلب منك إكمال نموذج مايكروسوفت قصير. تستخدم كَرْم الردود لفهم مدى الوصول وتحسين هذا المورد المجتمعي.",
     usageRights: "© 2026 كَرْم. مجاني للاستخدام الداخلي لأي مؤسسة، مع ذكر كَرْم كمصدر. غير مخصص لإعادة البيع.",
     updatedLabel: "آخر تحديث",
-    updated: "2 ديسمبر 2026",
+    updated: "4 ديسمبر 2026",
     feedbackLink: "شاركنا رأيك",
     privacyLabel: "الخصوصية",
     privacyTitle: "إشعار الخصوصية – مجموعة أدوات إدارة الأداء من كَرْم",
