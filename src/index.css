@@ -41,7 +41,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 19px/1.62 var(--body);
+  font: 400 17px/1.55 var(--body);
   font-variant-numeric: lining-nums;
   text-align: start;
 }
@@ -73,8 +73,8 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.45rem, 6.2vw, 4.75rem);
-  line-height: 1.04;
+  font-size: clamp(2.25rem, 4.8vw, 3.5rem);
+  line-height: 1.08;
   letter-spacing: -0.015em;
 }
 
@@ -89,14 +89,14 @@ h1 em.sage {
 }
 
 h2 {
-  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
-  line-height: 1.12;
+  font-size: clamp(1.6875rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
 h3 {
-  font-size: 1.45rem;
-  line-height: 1.25;
+  font-size: 1.3125rem;
+  line-height: 1.35;
 }
 
 button,
@@ -199,7 +199,7 @@ summary {
   border: 0;
   background: none;
   padding: 8px 4px;
-  font: 700 17px/1 var(--sans);
+  font: 700 14px/1 var(--sans);
   color: var(--ink);
   cursor: pointer;
 }
@@ -214,7 +214,7 @@ summary {
   border: 1.5px solid var(--ink);
   background: transparent;
   color: var(--ink);
-  font: 700 13.5px/1.2 var(--sans);
+  font: 700 13px/1.2 var(--sans);
   letter-spacing: 0.08em;
   text-align: center;
   text-decoration: none;
@@ -287,7 +287,7 @@ summary {
 
 .mobile-links a {
   padding: 10px 2px;
-  font: 700 15px/1.3 var(--sans);
+  font: 700 14px/1.35 var(--sans);
   text-decoration: none;
 }
 
@@ -295,9 +295,9 @@ summary {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
   color: var(--sage);
-  font: 700 14px/1.3 var(--sans);
+  font: 700 12.5px/1.3 var(--sans);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -313,20 +313,20 @@ summary {
 .dek,
 .lead {
   max-width: 42rem;
-  margin-top: 22px;
+  margin-top: 14px;
   color: #3a362f;
   font-family: var(--body);
-  font-size: 22px;
+  font-size: 17px;
   font-style: normal;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
 .hero {
@@ -336,10 +336,10 @@ summary {
 .hero-in {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
+  gap: 28px;
   align-items: center;
-  padding-top: 40px;
-  padding-bottom: 48px;
+  padding-top: 28px;
+  padding-bottom: 36px;
 }
 
 .card-hero {
@@ -359,7 +359,7 @@ summary {
   display: flex;
   gap: 16px;
   align-items: flex-start;
-  padding: 22px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -371,7 +371,7 @@ summary {
   flex: none;
   width: 2.6rem;
   color: var(--warm);
-  font: 600 2rem/1 var(--serif);
+  font: 600 1.625rem/1 var(--serif);
 }
 
 .card-copy,
@@ -383,16 +383,16 @@ summary {
 .card-hero p {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 19px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 section[id] {
-  scroll-margin-top: 7.5rem;
+  scroll-margin-top: 6rem;
 }
 
 .sec {
-  padding: 64px 0;
+  padding: 44px 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -407,30 +407,30 @@ section[id] {
 .two {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
+  gap: 24px;
   align-items: start;
 }
 
 .body-copy {
-  margin-top: 18px;
+  margin-top: 12px;
   color: #2b2824;
 }
 
 .stack {
   display: grid;
-  gap: 28px;
+  gap: 20px;
 }
 
 .trio,
 .quad,
 .faq {
   display: grid;
-  gap: 28px;
+  gap: 20px;
 }
 
 .wrap > .trio,
 .wrap > .quad {
-  margin-top: 40px;
+  margin-top: 24px;
 }
 
 .trio article,
@@ -443,21 +443,21 @@ section[id] {
 
 .num {
   display: block;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   color: var(--warm);
-  font: 600 2.35rem/1 var(--serif);
+  font: 600 1.625rem/1 var(--serif);
 }
 
 .pillars {
   display: grid;
   grid-template-columns: 1fr;
-  margin-top: 40px;
+  margin-top: 24px;
   border-top: 1px solid var(--ink);
 }
 
 .pillars article {
   min-width: 0;
-  padding: 28px 0 8px;
+  padding: 20px 0 6px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -470,7 +470,7 @@ section[id] {
 
 .pillars h3 {
   margin-top: 12px;
-  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  font-size: 1.375rem;
 }
 
 .more {
@@ -508,7 +508,7 @@ section[id] {
   padding: 0;
   list-style: none;
   color: var(--ink);
-  font: 700 11px/1.3 var(--sans);
+  font: 700 12px/1.3 var(--sans);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
@@ -531,12 +531,12 @@ section[id] {
 
 .closing {
   max-width: 52rem;
-  margin-top: 40px;
-  padding-top: 22px;
+  margin-top: 24px;
+  padding-top: 16px;
   border-top: 3px solid var(--warm);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 2.4vw, 1.55rem);
+  font-size: 1.125rem;
   font-style: italic;
   font-weight: 400;
   line-height: 1.5;
@@ -546,14 +546,14 @@ section[id] {
   max-width: 46rem;
   margin-top: 14px;
   color: var(--muted);
-  font: 400 17px/1.5 var(--sans);
+  font: 400 15px/1.5 var(--sans);
 }
 
 .dl {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
-  margin-top: 36px;
+  margin-top: 24px;
 }
 
 .dl article {
@@ -562,7 +562,7 @@ section[id] {
   flex-direction: column;
   border-top: 3px solid var(--ink);
   background: #fff;
-  padding: 26px 22px;
+  padding: 20px;
 }
 
 .dl article > p:not(.small) {
@@ -576,14 +576,14 @@ section[id] {
   padding: 5px 10px;
   background: var(--warm-ink);
   color: #fff;
-  font: 700 12.5px/1 var(--sans);
+  font: 700 12px/1 var(--sans);
   letter-spacing: 0.14em;
 }
 
 .small {
   margin-top: 14px;
   color: var(--muted);
-  font: 400 16px/1.5 var(--sans);
+  font: 400 14px/1.5 var(--sans);
   text-align: center;
 }
 
@@ -600,15 +600,15 @@ section[id] {
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  margin-top: 36px;
-  padding-top: 22px;
+  margin-top: 22px;
+  padding-top: 16px;
   border-top: 1px solid var(--ink);
 }
 
 .share p {
   margin-inline-end: auto;
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 17px;
   font-style: normal;
   font-weight: 400;
 }
@@ -616,7 +616,7 @@ section[id] {
 .video-title {
   margin-top: 28px;
   margin-bottom: 16px;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
 }
 
 .video {
@@ -648,7 +648,7 @@ section[id] {
 
 .foot {
   background: var(--sand);
-  padding: 48px 0 32px;
+  padding: 36px 0 24px;
   border-top: 1px solid var(--ink);
 }
 
@@ -677,14 +677,14 @@ section[id] {
 
 .foot-title {
   font-family: var(--serif);
-  font-size: 1.6rem;
+  font-size: 1.375rem;
   font-weight: 600;
 }
 
 .foot-top p {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 15px;
 }
 
 .foot-bot {
@@ -694,7 +694,7 @@ section[id] {
   justify-content: space-between;
   margin-top: 28px;
   color: var(--muted);
-  font: 400 14px/1.5 var(--sans);
+  font: 400 13px/1.5 var(--sans);
 }
 
 .foot-links {
@@ -706,13 +706,13 @@ section[id] {
 .privacy {
   width: min(760px, 100%);
   margin-inline: auto;
-  padding: 64px 20px 80px;
+  padding: 48px 20px 56px;
 }
 
 .privacy .meta {
   margin-top: 14px;
   color: var(--muted);
-  font: 400 16px/1.5 var(--sans);
+  font: 400 14px/1.5 var(--sans);
 }
 
 .privacy .prose {
@@ -726,7 +726,7 @@ section[id] {
 }
 
 .privacy-title {
-  font-size: clamp(1.85rem, 4vw, 2.7rem) !important;
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem) !important;
   line-height: 1.25 !important;
 }
 
@@ -734,7 +734,7 @@ section[id] {
   display: inline-block;
   margin-top: 32px;
   color: var(--ink);
-  font: 700 14px/1.4 var(--sans);
+  font: 700 13px/1.4 var(--sans);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -756,12 +756,12 @@ section[id] {
   }
 
   .hero-in {
-    padding-top: 64px;
-    padding-bottom: 72px;
+    padding-top: 44px;
+    padding-bottom: 48px;
   }
 
   .sec {
-    padding: 80px 0;
+    padding: 56px 0;
   }
 
   .trio {
@@ -785,13 +785,13 @@ section[id] {
   .hero-in {
     grid-template-columns: 1.1fr 0.9fr;
     gap: 56px;
-    padding-top: 80px;
-    padding-bottom: 88px;
+    padding-top: 56px;
+    padding-bottom: 60px;
   }
 
   .two {
     grid-template-columns: 0.85fr 1.15fr;
-    gap: 64px;
+    gap: 40px;
   }
 
   .two.even {
@@ -874,8 +874,8 @@ section[id] {
 
 html[dir="rtl"] body {
   font-family: "Noto Naskh Arabic", "Source Serif Pro", serif;
-  font-size: 20px;
-  line-height: 1.85;
+  font-size: 18px;
+  line-height: 1.65;
 }
 
 html[dir="rtl"] h1,
@@ -890,8 +890,16 @@ html[dir="rtl"] .numeral {
 }
 
 html[dir="rtl"] h1 {
-  font-size: clamp(2.15rem, 6vw, 3.85rem);
-  line-height: 1.3;
+  font-size: clamp(2.3125rem, 4.8vw, 3.5625rem);
+  line-height: 1.25;
+}
+
+html[dir="rtl"] h2 {
+  font-size: clamp(1.75rem, 2.9vw, 2.3125rem);
+}
+
+html[dir="rtl"] .privacy-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.3125rem) !important;
 }
 
 html[dir="rtl"] h1 em {
@@ -903,9 +911,14 @@ html[dir="rtl"] h2 {
   line-height: 1.35;
 }
 
-html[dir="rtl"] h3,
+html[dir="rtl"] h3 {
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
 html[dir="rtl"] .pillars h3 {
-  line-height: 1.45;
+  font-size: 1.4375rem;
+  line-height: 1.4;
 }
 
 html[dir="rtl"] .dek,
@@ -926,14 +939,15 @@ html[dir="rtl"] .pillars .explanation {
 }
 
 html[dir="rtl"] .dek,
-html[dir="rtl"] .lead {
-  font-size: 22px;
-  line-height: 1.85;
+html[dir="rtl"] .lead,
+html[dir="rtl"] .share p {
+  font-size: 18px;
+  line-height: 1.65;
 }
 
 html[dir="rtl"] .closing {
-  font-size: 23px;
-  line-height: 1.8;
+  font-size: 19px;
+  line-height: 1.6;
 }
 
 html[dir="rtl"] .kicker,
@@ -954,18 +968,29 @@ html[dir="rtl"] .privacy .meta {
   letter-spacing: 0;
 }
 
-html[dir="rtl"] .desktop-nav {
-  font-size: 14.5px;
+html[dir="rtl"] .kicker {
+  font-size: 13.5px;
 }
 
-html[dir="rtl"] .btn {
-  font-size: 14.5px;
+html[dir="rtl"] .desktop-nav {
+  font-size: 13.5px;
+}
+
+html[dir="rtl"] .btn,
+html[dir="rtl"] .lang,
+html[dir="rtl"] .mobile-links a {
+  font-size: 14px;
   line-height: 1.35;
   text-transform: none;
 }
 
 html[dir="rtl"] .flow {
   font-size: 13px;
+}
+
+html[dir="rtl"] .numeral,
+html[dir="rtl"] .num {
+  font-size: 1.6875rem;
 }
 
 html[dir="rtl"] .flow li + li::before {
@@ -979,12 +1004,23 @@ html[dir="rtl"] .faq p,
 html[dir="rtl"] .dl p,
 html[dir="rtl"] .pillars .explanation,
 html[dir="rtl"] .card-hero p {
-  font-size: 20px;
-  line-height: 1.85;
+  font-size: 17px;
+  line-height: 1.65;
 }
 
 html[dir="rtl"] .foot-title {
-  font-size: 1.5rem;
+  font-size: 1.4375rem;
+}
+
+html[dir="rtl"] .note,
+html[dir="rtl"] .foot-top p,
+html[dir="rtl"] .small,
+html[dir="rtl"] .privacy .meta {
+  font-size: 15px;
+}
+
+html[dir="rtl"] .foot-bot {
+  font-size: 14px;
 }
 
 @media (prefers-reduced-motion: reduce) {
