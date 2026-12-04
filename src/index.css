@@ -5,25 +5,20 @@
 @tailwind utilities;
 
 :root {
-  --ink: #1f1d1a;
-  --slate: #5c574f;
-  /* Card copy is one step darker than slate, still inside the ink family. */
-  --muted: #514c45;
-  --rule: #dddbd7;
+  --ink: #141414;
+  --slate: #3e3a36;
+  --muted: #3e3a36;
+  --rule: #d7d4cf;
   --paper: #fbfaf8;
-  /* Subtle section blocks, distinct from both the page and the band. */
-  --cream: #f3f2f0;
-  /* Pillars band and footer. */
-  --parchment: #edece9;
-  --sand: #edece9;
-  --sage: #5a6554;
-  --umber: #3f3a34;
-  /* Exact terracotta for large type and rules (clears 3:1 at display sizes). */
-  --warm: #c8553d;
-  /* Same hue, 5.08:1 for 13px text on the #EDECE9 band. */
-  --warm-ink: #a44632;
-  /* Same hue, just deep enough for white button labels (4.52:1). */
-  --warm-fill: #c4533c;
+  --cream: #f4f3f1;
+  --parchment: #f3f2f0;
+  --sand: #fbfaf8;
+  --sage: #c8102e;
+  --umber: #141414;
+  /* Editorial red. White labels on this fill are 5.88:1. */
+  --warm: #c8102e;
+  --warm-ink: #c8102e;
+  --warm-fill: #c8102e;
   --serif: "Newsreader", "Source Serif Pro", "Noto Naskh Arabic", serif;
   --body: "Source Serif Pro", "Noto Naskh Arabic", serif;
   --sans: "Libre Franklin", "IBM Plex Sans Arabic", sans-serif;
@@ -44,6 +39,17 @@ body {
   font: 400 17px/1.55 var(--body);
   font-variant-numeric: lining-nums;
   text-align: start;
+}
+
+p,
+li,
+h1,
+h2,
+h3,
+h4,
+figcaption {
+  text-align: start;
+  hyphens: manual;
 }
 
 img,
@@ -85,7 +91,7 @@ h1 em {
 }
 
 h1 em.sage {
-  color: var(--sage);
+  color: var(--warm);
 }
 
 h2 {
@@ -228,9 +234,9 @@ summary {
 }
 
 .btn.primary {
-  background: var(--umber);
-  border-color: var(--umber);
-  color: var(--paper);
+  background: var(--warm);
+  border-color: var(--warm);
+  color: #fff;
 }
 
 .btn.warm {
@@ -252,12 +258,13 @@ summary {
 }
 
 .btn.primary:hover {
-  background: #2c2824;
+  background: #9d0c24;
+  border-color: #9d0c24;
 }
 
 .btn.warm:hover {
-  background: #b34732;
-  border-color: #b34732;
+  background: #9d0c24;
+  border-color: #9d0c24;
 }
 
 .mobile-nav {
@@ -304,8 +311,8 @@ summary {
 
 .kicker::before {
   content: "";
-  width: 30px;
-  height: 3px;
+  width: 9px;
+  height: 9px;
   flex: none;
   background: var(--warm);
 }
@@ -330,7 +337,21 @@ summary {
 }
 
 .hero {
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 0;
+}
+
+.name-band {
+  border-block: 1px solid var(--ink);
+  padding: 16px 0;
+}
+
+.name-band p {
+  margin: 0;
+  color: var(--warm);
+  font: 700 12.5px/1.4 var(--sans);
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .hero-in {
@@ -451,14 +472,24 @@ section[id] {
 .pillars {
   display: grid;
   grid-template-columns: 1fr;
+  gap: 16px;
   margin-top: 24px;
-  border-top: 1px solid var(--ink);
+  border-top: 0;
 }
 
 .pillars article {
   min-width: 0;
-  padding: 20px 0 6px;
-  border-bottom: 1px solid var(--rule);
+  padding: 22px 20px 16px;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--warm);
+  background: #fff;
+}
+
+.pillar-index {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--warm);
+  font: 600 1.15rem/1 var(--serif);
 }
 
 .tag {
@@ -503,30 +534,30 @@ section[id] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 0;
+  gap: 8px 0;
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
   color: var(--ink);
-  font: 700 12px/1.3 var(--sans);
-  letter-spacing: 0.02em;
+  font: 700 11px/1.3 var(--sans);
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
 .flow li {
-  background: rgba(31, 29, 26, 0.06);
-  padding: 6px 8px;
+  white-space: nowrap;
+  background: transparent;
+  padding: 0;
 }
 
-.flow li + li {
-  background: none;
-  padding-inline-start: 0;
+.flow li:not(:last-child)::after {
+  content: "·";
+  margin-inline: 6px;
+  color: var(--warm);
 }
 
 .flow li + li::before {
-  content: "→";
-  margin-inline-end: 4px;
-  color: var(--warm-ink);
+  content: none;
 }
 
 .closing {
@@ -584,7 +615,7 @@ section[id] {
   margin-top: 14px;
   color: var(--muted);
   font: 400 14px/1.5 var(--sans);
-  text-align: center;
+  text-align: start;
 }
 
 .small a,
@@ -631,12 +662,43 @@ section[id] {
   background: var(--umber);
 }
 
-.video-ratio iframe {
+.video-ratio iframe,
+.video-poster {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.video-poster {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 16px;
+  background: #141414;
+  color: #fff;
+  cursor: pointer;
+  text-align: start;
+}
+
+.video-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-poster span {
+  position: relative;
+  z-index: 1;
+  max-width: 16rem;
+  padding: 8px 12px;
+  background: var(--warm);
+  color: #fff;
+  font: 700 13px/1.3 var(--sans);
+  text-align: start;
 }
 
 .actions {
@@ -800,22 +862,16 @@ section[id] {
 
   .pillars {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
+    gap: 18px;
   }
 
-  .pillars article {
-    padding: 30px 28px 10px;
-    border-bottom: 0;
-    border-inline-end: 1px solid var(--rule);
-  }
-
-  .pillars article:first-child {
-    padding-inline-start: 0;
-  }
-
+  .pillars article,
+  .pillars article:first-child,
   .pillars article:last-child {
-    border-inline-end: 0;
-    padding-inline-end: 0;
+    padding: 24px 22px 16px;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--warm);
+    border-inline-end: 1px solid var(--rule);
   }
 
   .quad {
@@ -993,8 +1049,14 @@ html[dir="rtl"] .num {
   font-size: 1.6875rem;
 }
 
+html[dir="rtl"] .name-band p {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 15px;
+}
+
 html[dir="rtl"] .flow li + li::before {
-  content: "←";
+  content: none;
 }
 
 html[dir="rtl"] .card-copy,

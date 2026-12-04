@@ -89,7 +89,7 @@ export const content = {
     heroTitle: ["Performance Management", "Tool", "for", "Everyone"],
     heroText:
       "Karm created this toolkit as part of our CSR commitment to support organizations, HR professionals, and managers in building fair, structured, and development-focused performance management practices. The materials are free for internal use by any organization, with credit to Karm, and are not for resale. They are designed to help teams set clear objectives, provide meaningful feedback, and support employee growth.",
-    downloadTemplates: "Download Templates",
+    downloadTemplates: "Download template",
     watchTraining: "Watch Training",
     downloadManual: "Download Manual",
     heroCards: ["Set goals", "Review progress", "Coach people"],
@@ -133,10 +133,10 @@ export const content = {
     ],
     downloadsKicker: "Downloads",
     templatesLabel: "Toolkit Downloads",
-    templatesTitle: "Fill one short access form, then download both documents.",
+    templatesTitle: "Open the access form on the card you need. After you submit, the confirmation link unlocks the download.",
     fillDownload: "Open access form",
     formRedirectNotice:
-      "The Microsoft Form opened in a new tab. Please submit it, then use the confirmation link to return and unlock both documents.",
+      "The Microsoft Form opened in a new tab. Please submit it, then use the confirmation link to return and unlock the download.",
     unlockedNotice: "Access unlocked. You can now download both documents.",
     downloadNow: "Download",
     sharePrompt: "Found this useful? Share it with your network.",
@@ -207,7 +207,7 @@ export const content = {
     heroTitle: ["أداة إدارة الأداء", "للجميع", "", ""],
     heroText:
       "طوّرت كَرْم هذه المجموعة من الأدوات ضمن التزامها بالمسؤولية المجتمعية لدعم المؤسسات ومتخصصي الموارد البشرية والمديرين في بناء ممارسات عادلة ومنظمة تركز على التطوير في إدارة الأداء، وذلك انطلاقًا من تجربة تستند إلى ثقافة مصرية خالصة، ومن خلال ثلاث قواعد تعتمد عليها كَرْم في تعزيز ثقافتها الداخلية (المعرفة والسلوك وتقبّل النقد). المواد مجانية للاستخدام الداخلي لأي مؤسسة، مع ذكر كَرْم كمصدر، وغير مخصصة لإعادة البيع. وهي معدّة لمساعدة الفرق على وضع أهداف واضحة، وتقديم ملاحظات بنّاءة، ودعم نمو الموظفين.",
-    downloadTemplates: "تحميل النماذج",
+    downloadTemplates: "تحميل النموذج",
     watchTraining: "مشاهدة التدريب",
     downloadManual: "تحميل الدليل",
     heroCards: ["تحديد الأهداف", "مراجعة التقدم", "توجيه الأفراد"],
@@ -251,10 +251,10 @@ export const content = {
     ],
     downloadsKicker: "التحميلات",
     templatesLabel: "تحميل الأدوات",
-    templatesTitle: "املأ نموذجاً قصيراً مرة واحدة، ثم حمّل المستندين.",
+    templatesTitle: "افتح نموذج الوصول على البطاقة التي تحتاجها. بعد الإرسال، يفتح رابط التأكيد التحميل.",
     fillDownload: "افتح نموذج الوصول",
     formRedirectNotice:
-      "تم فتح نموذج مايكروسوفت في تبويب جديد. يرجى إرساله، ثم استخدم رابط التأكيد للعودة وفتح تحميل المستندين.",
+      "تم فتح نموذج مايكروسوفت في تبويب جديد. يرجى إرساله، ثم استخدم رابط التأكيد للعودة وفتح التحميل.",
     unlockedNotice: "تم فتح الوصول. يمكنك الآن تحميل المستندين.",
     downloadNow: "تحميل",
     sharePrompt: "وجدت هذا مفيداً؟ شاركه مع شبكتك.",
