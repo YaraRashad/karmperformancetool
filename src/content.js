@@ -87,7 +87,7 @@ export const content = {
     heroBadge: "Free CSR resource for growing teams",
     heroTitle: ["Performance Management", "Tool", "for", "Everyone"],
     heroText:
-      "Karm created this toolkit as part of our CSR commitment to support organizations, HR professionals, and managers in building fair, structured, and development-focused performance management practices. The materials are free to use and designed to help teams set clear objectives, provide meaningful feedback, and support employee growth.",
+      "Karm created this toolkit as part of our CSR commitment to support organizations, HR professionals, and managers in building fair, structured, and development-focused performance management practices. The materials are free for internal use by any organization, with credit to Karm, and are not for resale. They are designed to help teams set clear objectives, provide meaningful feedback, and support employee growth.",
     downloadTemplates: "Download Templates",
     watchTraining: "Watch Training",
     downloadManual: "Download Manual",
@@ -101,7 +101,7 @@ export const content = {
     aboutTitle: "Why Karm built this toolkit",
     aboutParagraphs: [
       "Many organizations lack the structured tools to run fair, transparent performance management cycles. They rely on informal processes that create inconsistency and missed development opportunities.",
-      "This toolkit is Karm's CSR contribution to changing that. Our HR team packaged our complete Performance Management System, the same one we use internally, into free, ready-to-use resources open to every organization.",
+      "This toolkit is Karm's CSR contribution to changing that. Our HR team packaged our complete Performance Management System, the same one we use internally, into resources any organization may use internally, free of charge, with credit to Karm. They are not for resale.",
     ],
     aboutCards: [
       ["People First", "Clear expectations, meaningful feedback, fair evaluation and development."],
@@ -113,7 +113,7 @@ export const content = {
     initiativeItems: [
       ["Ready-to-Use Toolkit", "A practical, customizable performance management template."],
       ["Step-by-Step Guidance", "A Performance Management Manual plus short Arabic and English walkthrough videos."],
-      ["Completely Free", "No subscription or consulting fees. Download it, customize it, and use it within your organization."],
+      ["Free for internal use", "No subscription or consulting fees. Customize it for your organization, with credit to Karm. Not for resale."],
     ],
     audienceLabel: "Who is this for?",
     audienceTitle: "Built for different teams, sectors, and operating realities.",
@@ -150,9 +150,9 @@ export const content = {
     faqLabel: "FAQ",
     faqTitle: "Common questions about the toolkit.",
     faqs: [
-      ["Is the toolkit free?", "Yes. The manual and templates are shared as part of Karm's CSR commitment and are free to use."],
+      ["Is the toolkit free?", "Yes. The manual and templates are part of Karm's CSR commitment. They are free for internal use by any organization, with credit to Karm, and are not for resale."],
       ["Why is there a form before download?", "The short Microsoft Form helps Karm track reach, understand who is benefiting, and improve future CSR resources."],
-      ["Can we adapt the templates?", "Yes. Organizations can adapt the materials to match their structure, roles, and performance cycle."],
+      ["Can we adapt the templates?", "Yes. Organizations may adapt the materials for their own internal use, to match their structure, roles, and performance cycle, with credit to Karm. They are not for resale."],
       ["Where can I watch the training?", "This page plays the English walkthrough. Switch the page to Arabic to watch the Arabic walkthrough. You can also open the video on YouTube."],
     ],
     footerText: "Performance Management Toolkit",
@@ -164,7 +164,7 @@ export const content = {
     karmWebsite: "Visit Karm",
     accessNote:
       "You will be asked to complete a short Microsoft Form. Karm uses the responses to understand reach and improve this CSR resource.",
-    usageRights: "© 2026 Karm. Free to use and adapt for non-commercial purposes, with credit to Karm.",
+    usageRights: "© 2026 Karm. Free for internal use by any organization, with credit to Karm. Not for resale.",
     updatedLabel: "Updated",
     updated: "2 December 2026",
     feedbackLink: "Feedback",
@@ -205,7 +205,7 @@ export const content = {
     heroBadge: "مورد مجاني ضمن مبادرات المسؤولية المجتمعية",
     heroTitle: ["أداة إدارة الأداء", "للجميع", "", ""],
     heroText:
-      "طوّرت كَرْم هذه المجموعة من الأدوات ضمن التزامها بالمسؤولية المجتمعية لدعم المؤسسات ومتخصصي الموارد البشرية والمديرين في بناء ممارسات عادلة ومنظمة تركز على التطوير في إدارة الأداء، وذلك انطلاقًا من تجربة تستند إلى ثقافة مصرية خالصة، ومن خلال ثلاث قواعد تعتمد عليها كَرْم في تعزيز ثقافتها الداخلية (المعرفة والسلوك وتقبّل النقد). المواد متاحة مجانًا لمساعدة الفرق على وضع أهداف واضحة، وتقديم ملاحظات بنّاءة، ودعم نمو الموظفين.",
+      "طوّرت كَرْم هذه المجموعة من الأدوات ضمن التزامها بالمسؤولية المجتمعية لدعم المؤسسات ومتخصصي الموارد البشرية والمديرين في بناء ممارسات عادلة ومنظمة تركز على التطوير في إدارة الأداء، وذلك انطلاقًا من تجربة تستند إلى ثقافة مصرية خالصة، ومن خلال ثلاث قواعد تعتمد عليها كَرْم في تعزيز ثقافتها الداخلية (المعرفة والسلوك وتقبّل النقد). المواد مجانية للاستخدام الداخلي لأي مؤسسة، مع ذكر كَرْم كمصدر، وغير مخصصة لإعادة البيع. وهي معدّة لمساعدة الفرق على وضع أهداف واضحة، وتقديم ملاحظات بنّاءة، ودعم نمو الموظفين.",
     downloadTemplates: "تحميل النماذج",
     watchTraining: "مشاهدة التدريب",
     downloadManual: "تحميل الدليل",
@@ -219,7 +219,7 @@ export const content = {
     aboutTitle: "لماذا طورت كَرْم هذه المجموعة؟",
     aboutParagraphs: [
       "يفتقر العديد من المؤسسات إلى أدوات منظمة تساعدها على إدارة دورات أداء عادلة وشفافة. وغالبًا ما يؤدي الاعتماد على إجراءات غير رسمية إلى تفاوت في التطبيق وضياع فرص التطوير.",
-      "تمثل هذه المجموعة مساهمة كَرْم في تغيير ذلك. فقد جمع فريق الموارد البشرية لدينا نظام إدارة الأداء الكامل المستخدم داخليًا في موارد مجانية وجاهزة للاستخدام ومتاحة لكل مؤسسة.",
+      "تمثل هذه المجموعة مساهمة كَرْم في تغيير ذلك. فقد جمع فريق الموارد البشرية لدينا نظام إدارة الأداء الكامل المستخدم داخليًا في موارد مجانية يجوز لأي مؤسسة استخدامها داخليًا، مع ذكر كَرْم كمصدر. وهي غير مخصصة لإعادة البيع.",
     ],
     aboutCards: [
       ["الإنسان أولًا", "توقعات واضحة، وملاحظات هادفة، وتقييم عادل، وتطوير مستمر."],
@@ -231,7 +231,7 @@ export const content = {
     initiativeItems: [
       ["مجموعة أدوات جاهزة للاستخدام", "نموذج عملي وقابل للتخصيص لإدارة الأداء."],
       ["إرشادات خطوة بخطوة", "دليل لإدارة الأداء، بالإضافة إلى فيديوهات شرح قصيرة باللغتين العربية والإنجليزية."],
-      ["مجانية بالكامل", "دون رسوم اشتراك أو استشارات. حمّل المجموعة، وخصّصها، واستخدمها داخل مؤسستك."],
+      ["مجانية للاستخدام الداخلي", "دون رسوم اشتراك أو استشارات. خصّصها لمؤسستك، مع ذكر كَرْم كمصدر. غير مخصصة لإعادة البيع."],
     ],
     audienceLabel: "لمن صُممت؟",
     audienceTitle: "مصممة لفرق وقطاعات وبيئات عمل مختلفة.",
@@ -268,9 +268,9 @@ export const content = {
     faqLabel: "الأسئلة الشائعة",
     faqTitle: "أسئلة شائعة حول مجموعة الأدوات.",
     faqs: [
-      ["هل مجموعة الأدوات مجانية؟", "نعم. الدليل والنماذج متاحة مجاناً ضمن التزام كَرْم بالمسؤولية المجتمعية."],
+      ["هل مجموعة الأدوات مجانية؟", "نعم. الدليل والنماذج جزء من التزام كَرْم بالمسؤولية المجتمعية. وهي مجانية للاستخدام الداخلي لأي مؤسسة، مع ذكر كَرْم كمصدر، وغير مخصصة لإعادة البيع."],
       ["لماذا يوجد نموذج قبل التحميل؟", "يساعدنا نموذج مايكروسوفت القصير على قياس الوصول وفهم الجهات المستفيدة وتحسين الموارد القادمة."],
-      ["هل يمكن تعديل النماذج؟", "نعم. يمكن للمؤسسات تعديل المواد بما يتناسب مع هيكلها وأدوارها ودورة إدارة الأداء لديها."],
+      ["هل يمكن تعديل النماذج؟", "نعم. يمكن للمؤسسات تعديل المواد لاستخدامها داخليًا بما يتناسب مع هيكلها وأدوارها ودورة إدارة الأداء لديها، مع ذكر كَرْم كمصدر. وهي غير مخصصة لإعادة البيع."],
       ["أين يمكن مشاهدة التدريب؟", "تعرض هذه الصفحة فيديو الشرح بالعربية. بدّل الصفحة إلى الإنجليزية لمشاهدة الشرح بالإنجليزية. ويمكنك أيضاً فتح الفيديو على يوتيوب."],
     ],
     footerText: "مجموعة أدوات إدارة الأداء",
@@ -282,7 +282,7 @@ export const content = {
     karmWebsite: "زيارة كَرْم",
     accessNote:
       "سيُطلب منك إكمال نموذج مايكروسوفت قصير. تستخدم كَرْم الردود لفهم مدى الوصول وتحسين هذا المورد المجتمعي.",
-    usageRights: "© 2026 كرم. يُسمح باستخدامه وتعديله لأغراض غير تجارية، مع ذكر كرم كمصدر.",
+    usageRights: "© 2026 كَرْم. مجاني للاستخدام الداخلي لأي مؤسسة، مع ذكر كَرْم كمصدر. غير مخصص لإعادة البيع.",
     updatedLabel: "آخر تحديث",
     updated: "2 ديسمبر 2026",
     feedbackLink: "شاركنا رأيك",
