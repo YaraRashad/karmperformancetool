@@ -13,7 +13,7 @@ Live site: https://performancetoolkit.karmsolar.com/
 - Privacy notice: https://performancetoolkit.karmsolar.com/privacy/ (Arabic: `?lang=ar`)
 - Anchors: `#top` `#about` `#pillars` `#initiative` `#templates` `#training` `#feedback` `#faq`
 
-The materials are free to use and adapt for non-commercial purposes, with credit to Karm.
+The materials are free for internal use by any organization, with credit to Karm. Not for resale.
 
 ## Download access (honor system)
 
