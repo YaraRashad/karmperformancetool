@@ -90,6 +90,14 @@ function localizeResource(resource, language) {
   };
 }
 
+const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+
+function stepLabel(index, isArabic) {
+  const western = String(index + 1).padStart(2, "0");
+  if (!isArabic) return western;
+  return western.replace(/\d/g, (digit) => arabicDigits[digit]);
+}
+
 function closeMenu(event) {
   event.currentTarget.closest("details")?.removeAttribute("open");
 }
@@ -104,12 +112,45 @@ function PrivacyConsent({ copy, href }) {
   );
 }
 
-function PillarCard({ title, subtitle, explanation, steps, index, copy }) {
+function TrainingPlayer({ video }) {
+  const [started, setStarted] = useState(false);
+  const videoId = video.embedUrl.split("/").filter(Boolean).pop();
+
+  return (
+    <div className="video">
+      <div className="video-ratio">
+        {started ? (
+          <iframe
+            src={`${video.embedUrl}?rel=0`}
+            title={video.title}
+            allowFullScreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : (
+          <button type="button" className="video-poster" onClick={() => setStarted(true)}>
+            <img
+              src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+              alt=""
+              onError={(event) => {
+                event.currentTarget.hidden = true;
+              }}
+            />
+            <span>{video.title}</span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PillarCard({ title, subtitle, explanation, steps, index, copy, numeral }) {
   const [open, setOpen] = useState(true);
   const panelId = `pillar-panel-${index}`;
 
   return (
     <article>
+      <span className="pillar-index">{numeral}</span>
       <p className="tag">{title}</p>
       <h3>{subtitle}</h3>
       <button
@@ -163,6 +204,7 @@ export default function App() {
   const onPrivacy = /\/privacy(?:\/|\/index\.html)?$/.test(window.location.pathname);
   const langQuery = language === "ar" ? "?lang=ar" : "";
   const heroNumerals = isArabic ? ["١", "٢", "٣"] : ["I", "II", "III"];
+  const pillarNumerals = heroNumerals;
 
   function homeUrl(hash = "#top") {
     if (!onPrivacy) return hash;
@@ -336,6 +378,19 @@ export default function App() {
               </div>
             </section>
 
+            <div className="name-band">
+              <div className="wrap">
+                <p>
+                  {copy.pillars.map(([title], index) => (
+                    <span key={title}>
+                      {index > 0 ? " · " : ""}
+                      {title}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </div>
+
             <section id="about" className="sec">
               <div className="wrap two">
                 <div>
@@ -347,7 +402,7 @@ export default function App() {
                 <div className="trio">
                   {copy.aboutCards.map(([title, text], index) => (
                     <article key={title}>
-                      <span className="num">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="num">{stepLabel(index, isArabic)}</span>
                       <h3>{title}</h3>
                       <p>{text}</p>
                     </article>
@@ -370,6 +425,7 @@ export default function App() {
                       steps={steps}
                       index={index}
                       copy={copy}
+                      numeral={pillarNumerals[index]}
                     />
                   ))}
                 </div>
@@ -386,7 +442,7 @@ export default function App() {
                 <div className="trio">
                   {copy.initiativeItems.map(([title, text], index) => (
                     <article key={title}>
-                      <span className="num">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="num">{stepLabel(index, isArabic)}</span>
                       <h3>{title}</h3>
                       <p>{text}</p>
                     </article>
@@ -417,7 +473,7 @@ export default function App() {
                 <div className="trio stack">
                   {copy.howSteps.map(([title, text], index) => (
                     <article key={title}>
-                      <span className="num">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="num">{stepLabel(index, isArabic)}</span>
                       <h3>{title}</h3>
                       <p>{text}</p>
                     </article>
@@ -491,18 +547,7 @@ export default function App() {
                     {copy.watchOnYouTube}
                   </a>
                 </div>
-                <div className="video">
-                  <div className="video-ratio">
-                    <iframe
-                      src={videos[language].embedUrl}
-                      title={videos[language].title}
-                      loading="lazy"
-                      allowFullScreen
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                    />
-                  </div>
-                </div>
+                <TrainingPlayer key={language} video={videos[language]} />
               </div>
             </section>
 
