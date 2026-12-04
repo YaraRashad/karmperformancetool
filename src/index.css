@@ -9,18 +9,18 @@
   --slate: #5c574f;
   /* Card copy is one step darker than slate, still inside the ink family. */
   --muted: #514c45;
-  --rule: #d6d4d0;
+  --rule: #dddbd7;
   --paper: #faf9f6;
-  /* Subtle section blocks. Neutral stone, lighter than the pillars band. */
-  --cream: #f0efec;
-  /* Pillars band and footer. Replaces the warm parchment and sand. */
-  --parchment: #e6e4e0;
-  --sand: #e6e4e0;
+  /* Subtle section blocks, distinct from both the page and the band. */
+  --cream: #f3f2f0;
+  /* Pillars band and footer. */
+  --parchment: #edece9;
+  --sand: #edece9;
   --sage: #5a6554;
   --umber: #3f3a34;
   /* Exact terracotta for large type and rules (clears 3:1 at display sizes). */
   --warm: #c8553d;
-  /* Same hue, deep enough for 13px text on the stone band (4.72:1 on #E6E4E0). */
+  /* Same hue, 5.08:1 for 13px text on the #EDECE9 band. */
   --warm-ink: #a44632;
   /* Same hue, just deep enough for white button labels (4.52:1). */
   --warm-fill: #c4533c;
