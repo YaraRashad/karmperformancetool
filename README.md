@@ -51,7 +51,7 @@ npm run dev
 | Logos, downloads, training thumbnails, favicon, share image | `public/` |
 | Page title, description, Open Graph, hreflang | `index.html` |
 
-The page background is paper `#FAF9F6`. Subtle sections use stone `#F3F2F0`. The pillars band and the footer use stone `#EDECE9`. Rules are `#DDDBD7`. Ink is `#1F1D1A`, terracotta `#C8553D`, sage `#5A6554`, and umber `#3F3A34`. Terracotta stays exact on large type and the short rules. Small terracotta text and the white label on the terracotta button use a slightly deeper shade of the same hue so they clear WCAG AA.
+The page background is paper `#FBFAF8`. Subtle sections use stone `#F3F2F0`. The pillars band and the footer use stone `#EDECE9`. Rules are `#DDDBD7`. Ink is `#1F1D1A`, terracotta `#C8553D`, sage `#5A6554`, and umber `#3F3A34`. Terracotta stays exact on large type and the short rules. Small terracotta text and the white label on the terracotta button use a slightly deeper shade of the same hue so they clear WCAG AA.
 
 Headings are Newsreader. Body text is Source Serif Pro. Labels, navigation, and buttons are Libre Franklin. Arabic headings and interface text use IBM Plex Sans Arabic, and Arabic body text uses Noto Naskh Arabic. The files are self-hosted woff2 subsets in `src/fonts.css`.
 

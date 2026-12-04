@@ -9,7 +9,7 @@ export default {
           slate: "#5C574F",
           muted: "#514C45",
           rule: "#DDDBD7",
-          paper: "#FAF9F6",
+          paper: "#FBFAF8",
           cream: "#F3F2F0",
           parchment: "#EDECE9",
           sand: "#EDECE9",
