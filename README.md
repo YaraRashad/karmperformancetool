@@ -51,7 +51,7 @@ npm run dev
 | Logos, downloads, training thumbnails, favicon, share image | `public/` |
 | Page title, description, Open Graph, hreflang | `index.html` |
 
-The page uses an editorial palette: paper `#FAF9F6`, cream `#F1EEE6`, ink `#1F1D1A`, terracotta `#C8553D`, sage `#5A6554`, parchment `#E8E0D2`, sand `#E4D9C8`, and umber `#3F3A34`. The parchment band is only the pillars section. Terracotta stays exact on large type and rules. Small terracotta text and the white label on the terracotta button use a slightly deeper shade of the same hue so they clear WCAG AA.
+The page background is paper `#FAF9F6`. Subtle sections use stone `#F0EFEC`. The pillars band and the footer use stone `#E6E4E0`. Rules are `#D6D4D0`. Ink is `#1F1D1A`, terracotta `#C8553D`, sage `#5A6554`, and umber `#3F3A34`. Terracotta stays exact on large type and the short rules. Small terracotta text and the white label on the terracotta button use a slightly deeper shade of the same hue so they clear WCAG AA.
 
 Headings are Newsreader. Body text is Source Serif Pro. Labels, navigation, and buttons are Libre Franklin. Arabic headings and interface text use IBM Plex Sans Arabic, and Arabic body text uses Noto Naskh Arabic. The files are self-hosted woff2 subsets in `src/fonts.css`.
 
